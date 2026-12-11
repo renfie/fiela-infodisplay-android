@@ -2,6 +2,13 @@
 
 [English](CHANGELOG.md)
 
+## 0.1.0-alpha.2 — 2026-12-11
+- Optionaler OLED-Einbrennschutz durch minütliche Pixelverschiebung ohne Seiten-Neuladen, standardmäßig aktiv.
+- Hinweise zur Anzeige-URL und Schaltfläche für den Standardpfad /infodisplay/ unter Beibehaltung von Query und Fragment.
+- Scrollbalken und Overscroll-Effekte der WebView ausgeblendet.
+- Versionsanzeige in den Einstellungen.
+- Zweisprachige Dokumentation aktualisiert. Tatsächlicher Anzeigepfad, Szenenwechsel und mTLS noch am Gerät zu prüfen.
+
 ## 0.1.0-alpha.1 — 2026-12-11
 - Nativer Vollbild-Bildschirmschoner via DreamService/WebView auf Basis des MIT-lizenzierten Ursprungsprojekts.
 - Einstellbare HTTP-/HTTPS-Anzeigeadresse, Helligkeit und optionale Touch-Bedienung.

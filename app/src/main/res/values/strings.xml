@@ -20,4 +20,9 @@
     <string name="access_error">Server denied access. Check the URL, login and client certificate.</string>
     <string name="tls_error">Server TLS validation failed. Check the hostname, certificate and trust chain.</string>
     <string name="cert_required">Client certificate required or unavailable. Exit and select a certificate in Fiela InfoDisplay settings.</string>
+    <string name="url_explanation">Use the full display page URL, normally ending in /infodisplay/. Keep any display key from the existing kiosk URL. A server root may show an unrelated website.</string>
+    <string name="standard_path">Add standard InfoDisplay path</string>
+    <string name="pixel_shift">OLED burn-in protection (pixel shift)</string>
+    <string name="pixel_shift_info">Moves the entire display by up to 6 dp every minute without reloading. A small black margin prevents clipping. This reduces but cannot eliminate burn-in; use low brightness and screen-off periods.</string>
+    <string name="app_version">Version 0.1.0-alpha.2</string>
 </resources>

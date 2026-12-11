@@ -20,4 +20,9 @@
     <string name="access_error">Server verweigert den Zugriff. URL, Anmeldung und Client-Zertifikat prüfen.</string>
     <string name="tls_error">TLS-Prüfung des Servers fehlgeschlagen. Hostname, Zertifikat und Vertrauenskette prüfen.</string>
     <string name="cert_required">Client-Zertifikat erforderlich oder nicht verfügbar. Beenden und in Fiela InfoDisplay ein Zertifikat auswählen.</string>
+    <string name="url_explanation">Vollständige Anzeige-URL eintragen, normalerweise mit /infodisplay/. Einen eventuell vorhandenen Anzeige-Schlüssel aus der Kiosk-URL übernehmen. Die Server-Startseite kann eine andere Webseite anzeigen.</string>
+    <string name="standard_path">Standard-InfoDisplay-Pfad ergänzen</string>
+    <string name="pixel_shift">OLED-Einbrennschutz (Pixelverschiebung)</string>
+    <string name="pixel_shift_info">Verschiebt die gesamte Anzeige jede Minute um bis zu 6 dp, ohne neu zu laden. Ein kleiner schwarzer Rand verhindert das Abschneiden. Das reduziert das Einbrennrisiko, verhindert es aber nicht vollständig. Geringe Helligkeit und Display-Pausen nutzen.</string>
+    <string name="app_version">Version 0.1.0-alpha.2</string>
 </resources>

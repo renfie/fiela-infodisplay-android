@@ -21,6 +21,20 @@ class InfoDreamService : DreamService() {
     private val handler = Handler(Looper.getMainLooper())
     private var web: WebView? = null
     private var status: TextView? = null
+    private var content: FrameLayout? = null
+    private var shiftPixels = 0
+    private var shiftIndex = 0
+    private val shiftOffsets = arrayOf(0 to 0, -1 to -1, 0 to -1, 1 to -1, 1 to 0, 1 to 1, 0 to 1, -1 to 1, -1 to 0)
+    private val shift = object : Runnable {
+        override fun run() {
+            if (!active || !config.pixelShift) return
+            shiftIndex = (shiftIndex + 1) % shiftOffsets.size
+            val (x, y) = shiftOffsets[shiftIndex]
+            content?.translationX = (x * shiftPixels).toFloat()
+            content?.translationY = (y * shiftPixels).toFloat()
+            handler.postDelayed(this, 60000L)
+        }
+    }
     private var active = false
     private var retryAllowed = true
     private lateinit var config: Config
@@ -41,8 +55,17 @@ class InfoDreamService : DreamService() {
             w.attributes = attrs
         }
         val frame = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
+        val panel = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
+        content = panel
+        shiftPixels = if (config.pixelShift) (6 * resources.displayMetrics.density).toInt().coerceAtLeast(1) else 0
+        frame.addView(panel, FrameLayout.LayoutParams(-1, -1).apply {
+            setMargins(shiftPixels, shiftPixels, shiftPixels, shiftPixels)
+        })
         val view = WebView(this).apply {
             setBackgroundColor(Color.BLACK)
+            isVerticalScrollBarEnabled = false
+            isHorizontalScrollBarEnabled = false
+            overScrollMode = android.view.View.OVER_SCROLL_NEVER
             settings.apply {
                 javaScriptEnabled = true
                 domStorageEnabled = true
@@ -108,13 +131,13 @@ class InfoDreamService : DreamService() {
             }
         }
         web = view
-        frame.addView(view, FrameLayout.LayoutParams(-1,-1))
+        panel.addView(view, FrameLayout.LayoutParams(-1,-1))
         status = TextView(this).apply {
             setTextColor(Color.WHITE); setBackgroundColor(Color.rgb(17,24,39))
             textSize = 18f; gravity = Gravity.CENTER; setPadding(24,24,24,24)
             visibility = android.view.View.GONE
         }
-        frame.addView(status, FrameLayout.LayoutParams(-1,-1))
+        panel.addView(status, FrameLayout.LayoutParams(-1,-1))
         setContentView(frame)
     }
 
@@ -143,6 +166,11 @@ class InfoDreamService : DreamService() {
         active = true
         retryAllowed = true
         web?.onResume()
+        shiftIndex = 0
+        content?.translationX = 0f
+        content?.translationY = 0f
+        handler.removeCallbacks(shift)
+        if (config.pixelShift) handler.postDelayed(shift, 60000L)
         loadDisplay()
     }
     override fun onDreamingStopped() {
@@ -163,6 +191,7 @@ class InfoDreamService : DreamService() {
         }
         web = null
         status = null
+        content = null
         super.onDetachedFromWindow()
     }
 }

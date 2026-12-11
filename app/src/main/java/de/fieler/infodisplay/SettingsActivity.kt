@@ -16,6 +16,7 @@ class SettingsActivity : Activity() {
     private lateinit var brightness: SeekBar
     private lateinit var brightnessLabel: TextView
     private lateinit var interactive: Switch
+    private lateinit var pixelShift: Switch
     private lateinit var certStatus: TextView
 
     override fun onCreate(state: Bundle?) {
@@ -36,9 +37,15 @@ class SettingsActivity : Activity() {
         label(R.string.url_label)
         url = EditText(this).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
-            setSingleLine(true); hint = "https://display.example.org/"; setText(config.url)
+            setSingleLine(true); hint = "https://display.example.org/infodisplay/"; setText(config.url)
         }
         root.addView(url)
+        label(R.string.url_explanation)
+        button(R.string.standard_path) {
+            val result = standardDisplayUrl(url.text.toString())
+            if (result == null) url.error = getString(R.string.invalid_url)
+            else { url.setText(result); url.setSelection(result.length) }
+        }
         brightnessLabel = label(R.string.brightness)
         brightness = SeekBar(this).apply { max = 99; progress = config.brightness - 1 }
         root.addView(brightness)
@@ -51,6 +58,9 @@ class SettingsActivity : Activity() {
         updateBrightness()
         interactive = Switch(this).apply { setText(R.string.interactive); isChecked = config.interactive }
         root.addView(interactive)
+        pixelShift = Switch(this).apply { setText(R.string.pixel_shift); isChecked = config.pixelShift }
+        root.addView(pixelShift)
+        label(R.string.pixel_shift_info)
         button(R.string.save) { if (save()) Toast.makeText(this, R.string.saved, Toast.LENGTH_SHORT).show() }
         label(R.string.cert_explanation)
         certStatus = label(R.string.cert_none)
@@ -82,6 +92,7 @@ class SettingsActivity : Activity() {
             }
         }
         label(R.string.system_manual)
+        label(R.string.app_version)
         setContentView(ScrollView(this).apply { addView(root) })
     }
 
@@ -90,7 +101,7 @@ class SettingsActivity : Activity() {
         val origin = Origin.parse(value)
         if (origin == null) { url.error = getString(R.string.invalid_url); return false }
         val changed = config.origin != origin
-        config.save(value, brightness.progress + 1, interactive.isChecked)
+        config.save(value, brightness.progress + 1, interactive.isChecked, pixelShift.isChecked)
         if (changed) WebView.clearClientCertPreferences { refreshCert() }
         refreshCert()
         return true

@@ -2,6 +2,13 @@
 
 [Deutsch](CHANGELOG.de.md)
 
+## 0.1.0-alpha.2 — 2026-12-11
+- Optional OLED pixel shifting every minute, without refreshing the webpage; enabled by default.
+- Display URL guidance and explicit standard /infodisplay/ path helper, preserving query and fragment.
+- Hide WebView scrollbars and overscroll effects.
+- Show app version in settings.
+- Updated bilingual documentation. Actual display route, scene playback and mTLS still require device verification.
+
 ## 0.1.0-alpha.1 — 2026-12-11
 - Native fullscreen DreamService/WebView client, adapted from the MIT-licensed upstream.
 - Configurable HTTP/HTTPS display URL, brightness and optional touch interaction.

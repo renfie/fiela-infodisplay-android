@@ -2,7 +2,7 @@
 
 [English](README.md) | [Änderungen](CHANGELOG.de.md) | [Changelog](CHANGELOG.md)
 
-Nativer Android-Bildschirmschoner (DreamService) für den vorhandenen Fiela-InfoDisplay-Server. Version 0.1.0-alpha.1 ist eine experimentelle Entwicklerversion.
+Nativer Android-Bildschirmschoner (DreamService) für den vorhandenen Fiela-InfoDisplay-Server. Version 0.1.0-alpha.2 ist eine experimentelle Entwicklerversion.
 
 ## Einrichtung
 1. Debug-APK aus einem erfolgreichen [GitHub-Actions-Lauf](https://github.com/renfie/fiela-infodisplay-android/actions) des developer-Zweigs herunterladen, ZIP entpacken und APK installieren. Alternativ mit JDK 17 und Android SDK 36: `./gradlew :app:assembleDebug`.
@@ -11,6 +11,11 @@ Nativer Android-Bildschirmschoner (DreamService) für den vorhandenen Fiela-Info
 4. Strom anschließen und automatischen Bildschirm-Timeout abwarten. Bei deaktivierter Touch-Bedienung beendet Berührung die Anzeige; ansonsten Zurück oder Ein/Aus verwenden.
 
 Mindestanforderung laut Projektkonfiguration Android 5. Die Funktion auf echten Geräten, insbesondere Samsung One UI und Android 12, ist noch zu testen. Manuelles Ausschalten startet den Bildschirmschoner gegebenenfalls nicht.
+
+## Anzeige-URL und OLED-Einbrennschutz
+Die vollständige Kiosk-Anzeigeadresse verwenden, normalerweise mit /infodisplay/ und gegebenenfalls einem Anzeige-Schlüssel im Fragment. Die Startseite des Webservers kann eine andere Webseite darstellen. Die Schaltfläche für den Standardpfad ergänzt diesen nur auf Wunsch; individuelle Pfade bleiben erhalten. Anzeige-Schlüssel nicht in Issues oder Protokollen veröffentlichen.
+
+Die optionale Pixelverschiebung (standardmäßig aktiv) bewegt die gesamte Anzeige jede Minute innerhalb eines Sicherheitsrands von 6 dp, ohne die Webseite neu zu laden. Für eine randlose Darstellung abschalten. Scrollbalken werden ausgeblendet; Layout und Szenenwechsel bleiben Aufgabe des Servers. Der Schutz vermindert das OLED-Einbrennrisiko, garantiert aber keine vollständige Vermeidung. Niedrige Helligkeit und Display-Pausen sind weiterhin wichtig.
 
 ## Externer Zugriff mit Client-Zertifikat (mTLS)
 Persönliches PKCS#12-Zertifikat (.p12/.pfx) mit privatem Schlüssel über Androids Systemeinstellungen im Benutzer-Zertifikatsspeicher installieren. HTTPS-Anzeigeadresse in der App speichern, Client-Zertifikat auswählen und den Android-KeyChain-Dialog bestätigen. Die Auswahl ist an HTTPS-Host und Port gebunden und wird bei Adresswechsel auf eine andere Herkunft gelöscht. Die App speichert weder privaten Schlüssel noch Zertifikatsdatei. Bei fehlendem Zertifikat die Anzeige verlassen und die Auswahl in der App nachholen. Nach Erneuerung des Zertifikats Auswahl löschen und neu auswählen.

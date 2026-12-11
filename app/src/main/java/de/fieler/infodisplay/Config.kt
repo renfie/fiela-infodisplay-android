@@ -24,10 +24,24 @@ internal class Config(context: Context) {
     val alias get() = prefs.getString("alias", null)
     val brightness get() = prefs.getInt("brightness", 25).coerceIn(1,100)
     val interactive get() = prefs.getBoolean("interactive", false)
-    fun save(url: String, brightness: Int, interactive: Boolean) {
-        val edit = prefs.edit().putString("url", url).putInt("brightness", brightness).putBoolean("interactive", interactive)
+    val pixelShift get() = prefs.getBoolean("pixel_shift", true)
+    fun save(url: String, brightness: Int, interactive: Boolean, pixelShift: Boolean) {
+        val edit = prefs.edit().putString("url", url).putInt("brightness", brightness).putBoolean("interactive", interactive).putBoolean("pixel_shift", pixelShift)
         if (Origin.parse(url) != origin) edit.remove("alias")
         edit.apply()
     }
     fun setAlias(alias: String?) { prefs.edit().putString("alias", alias).apply() }
+}
+
+/** Add the standard display path only when the user explicitly requests it.
+ * Preserve the raw query and fragment (including display keys). Never rewrite a custom path.
+ */
+internal fun standardDisplayUrl(value: String): String? {
+    val input = value.trim()
+    if (Origin.parse(input) == null) return null
+    val uri = URI(input)
+    if (!uri.rawPath.isNullOrEmpty() && uri.rawPath != "/") return input
+    return uri.scheme + "://" + uri.rawAuthority + "/infodisplay/" +
+        (uri.rawQuery?.let { "?" + it } ?: "") +
+        (uri.rawFragment?.let { "#" + it } ?: "")
 }
