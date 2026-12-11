@@ -135,7 +135,7 @@ class InfoDreamService : DreamService() {
                     status?.visibility = View.GONE
                 }
                 override fun onReceivedError(v: WebView, request: WebResourceRequest, error: WebResourceError) {
-                    if (request.isForMainFrame && (loaded || loading)) {
+                    if (android.os.Build.VERSION.SDK_INT >= 23 && request.isForMainFrame && (loaded || loading)) {
                         if (error.errorCode == ERROR_FAILED_SSL_HANDSHAKE) fail(R.string.tls_handshake,false)
                         else fail(R.string.offline_detail,true)
                     }
@@ -186,9 +186,8 @@ class InfoDreamService : DreamService() {
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
         if (!::config.isInitialized || !config.interactive) return super.dispatchTouchEvent(event)
-        if (gestures?.onTouchEvent(event) == true && event.actionMasked == MotionEvent.ACTION_DOWN) {
-            // Still forward the first tap to the WebView; a second tap also dismisses the dream.
-        }
+        // Forward touches to the page as well as detecting the exit gesture.
+        gestures?.onTouchEvent(event)
         return super.dispatchTouchEvent(event)
     }
 

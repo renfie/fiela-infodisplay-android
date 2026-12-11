@@ -76,7 +76,7 @@ class ConnectionTestActivity : Activity() {
                     h.cancel(); showError(getString(R.string.tls_error))
                 }
                 override fun onReceivedError(v: WebView,r: WebResourceRequest,e: WebResourceError) {
-                    if (r.isForMainFrame) showError(getString(R.string.test_network_error,e.errorCode,e.description.toString()))
+                    if (android.os.Build.VERSION.SDK_INT >= 23 && r.isForMainFrame) showError(getString(R.string.test_network_error,e.errorCode,e.description.toString()))
                 }
                 @Suppress("DEPRECATION")
                 override fun onReceivedError(v: WebView,code: Int,description: String,url: String) {
