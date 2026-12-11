@@ -25,8 +25,15 @@ internal class Config(context: Context) {
     val brightness get() = prefs.getInt("brightness", 25).coerceIn(1,100)
     val interactive get() = prefs.getBoolean("interactive", false)
     val pixelShift get() = prefs.getBoolean("pixel_shift", true)
-    fun save(url: String, brightness: Int, interactive: Boolean, pixelShift: Boolean) {
+    val kiosk get() = prefs.getBoolean("kiosk", true)
+    val rotate get() = prefs.getBoolean("rotate", true)
+    val desktop get() = prefs.getBoolean("desktop", false)
+    val zoom get() = prefs.getInt("zoom", 100).coerceIn(80,120)
+    fun save(url: String, brightness: Int, interactive: Boolean, pixelShift: Boolean,
+             kiosk: Boolean, rotate: Boolean, desktop: Boolean, zoom: Int) {
         val edit = prefs.edit().putString("url", url).putInt("brightness", brightness).putBoolean("interactive", interactive).putBoolean("pixel_shift", pixelShift)
+            .putBoolean("kiosk", kiosk).putBoolean("rotate", rotate)
+            .putBoolean("desktop", desktop).putInt("zoom", zoom)
         if (Origin.parse(url) != origin) edit.remove("alias")
         edit.apply()
     }

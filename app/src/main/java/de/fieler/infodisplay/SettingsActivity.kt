@@ -18,6 +18,10 @@ class SettingsActivity : Activity() {
     private lateinit var interactive: Switch
     private lateinit var pixelShift: Switch
     private lateinit var certStatus: TextView
+    private lateinit var kiosk: Switch
+    private lateinit var rotate: Switch
+    private lateinit var desktop: Switch
+    private lateinit var zoom: SeekBar
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -61,6 +65,26 @@ class SettingsActivity : Activity() {
         pixelShift = Switch(this).apply { setText(R.string.pixel_shift); isChecked = config.pixelShift }
         root.addView(pixelShift)
         label(R.string.pixel_shift_info)
+        label(R.string.render_heading).textSize = 20f
+        kiosk = Switch(this).apply { setText(R.string.kiosk_mode); isChecked = config.kiosk }
+        root.addView(kiosk)
+        rotate = Switch(this).apply { setText(R.string.rotate_mode); isChecked = config.rotate; isEnabled = kiosk.isChecked }
+        root.addView(rotate)
+        desktop = Switch(this).apply { setText(R.string.desktop_mode); isChecked = config.desktop }
+        root.addView(desktop)
+        kiosk.setOnCheckedChangeListener { _, checked -> rotate.isEnabled = checked }
+        label(R.string.render_info)
+        val zoomLabel = label(R.string.zoom_label)
+        zoom = SeekBar(this).apply { max = 8; progress = (config.zoom - 80) / 5 }
+        root.addView(zoom)
+        fun updateZoom() { zoomLabel.text = getString(R.string.zoom_value, 80 + zoom.progress * 5) }
+        zoom.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(s: SeekBar?, p: Int, user: Boolean) = updateZoom()
+            override fun onStartTrackingTouch(s: SeekBar?) {}
+            override fun onStopTrackingTouch(s: SeekBar?) {}
+        })
+        updateZoom()
+        label(R.string.zoom_info)
         button(R.string.save) { if (save()) Toast.makeText(this, R.string.saved, Toast.LENGTH_SHORT).show() }
         label(R.string.cert_explanation)
         certStatus = label(R.string.cert_none)
@@ -101,7 +125,8 @@ class SettingsActivity : Activity() {
         val origin = Origin.parse(value)
         if (origin == null) { url.error = getString(R.string.invalid_url); return false }
         val changed = config.origin != origin
-        config.save(value, brightness.progress + 1, interactive.isChecked, pixelShift.isChecked)
+        config.save(value, brightness.progress + 1, interactive.isChecked, pixelShift.isChecked,
+            kiosk.isChecked, rotate.isChecked, desktop.isChecked, 80 + zoom.progress * 5)
         if (changed) WebView.clearClientCertPreferences { refreshCert() }
         refreshCert()
         return true

@@ -2,6 +2,14 @@
 
 [Deutsch](CHANGELOG.de.md)
 
+## 0.1.0-alpha.3 — 2026-12-11
+- Native offline screen with clock, date, safe server origin, retry countdown and load timeout.
+- Periodic same-origin reachability probe without reloading successful pages.
+- Optional 1920 × 1080 proportional kiosk canvas, local landscape rotation, native layout, desktop identification and zoom.
+- New geometric wolf/display icon with adaptive launcher variant.
+- Existing OLED protection and client certificate handling retained.
+- Real-device rendering, reachability and mTLS require verification.
+
 ## 0.1.0-alpha.2 — 2026-12-11
 - Optional OLED pixel shifting every minute, without refreshing the webpage; enabled by default.
 - Display URL guidance and explicit standard /infodisplay/ path helper, preserving query and fragment.

@@ -24,5 +24,18 @@
     <string name="standard_path">Standard-InfoDisplay-Pfad ergänzen</string>
     <string name="pixel_shift">OLED-Einbrennschutz (Pixelverschiebung)</string>
     <string name="pixel_shift_info">Verschiebt die gesamte Anzeige jede Minute um bis zu 6 dp, ohne neu zu laden. Ein kleiner schwarzer Rand verhindert das Abschneiden. Das reduziert das Einbrennrisiko, verhindert es aber nicht vollständig. Geringe Helligkeit und Display-Pausen nutzen.</string>
-    <string name="app_version">Version 0.1.0-alpha.2</string>
+    <string name="app_version">Version 0.1.0-alpha.3</string>
+    <string name="render_heading">Darstellung</string>
+    <string name="kiosk_mode">16:9-Kioskfläche (1920 × 1080)</string>
+    <string name="rotate_mode">Kioskfläche im Hochformat ins Querformat drehen</string>
+    <string name="desktop_mode">Desktop-Browser-Kennung</string>
+    <string name="render_info">Die Kioskfläche nutzt einen größeren WebView-Layoutbereich und passt ihn proportional an. Schwarze Balken sind möglich. Für das native Geräteformat den Kioskmodus deaktivieren.</string>
+    <string name="zoom_label">Anzeigezoom</string>
+    <string name="zoom_value">Anzeigezoom: %1$d%%</string>
+    <string name="zoom_info">100 % zeigt die vollständige Fläche. Höhere Werte können die Ränder abschneiden.</string>
+    <string name="connecting">Verbindung zur konfigurierten Anzeige wird aufgebaut…</string>
+    <string name="loading_title">InfoDisplay wird geladen</string>
+    <string name="offline_title">InfoDisplay nicht erreichbar</string>
+    <string name="offline_detail">Der Anzeigeserver ist momentan nicht erreichbar.</string>
+    <string name="retry_countdown">Erneuter Verbindungsversuch in %1$d s</string>
 </resources>

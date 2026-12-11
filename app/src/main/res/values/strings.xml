@@ -24,5 +24,18 @@
     <string name="standard_path">Add standard InfoDisplay path</string>
     <string name="pixel_shift">OLED burn-in protection (pixel shift)</string>
     <string name="pixel_shift_info">Moves the entire display by up to 6 dp every minute without reloading. A small black margin prevents clipping. This reduces but cannot eliminate burn-in; use low brightness and screen-off periods.</string>
-    <string name="app_version">Version 0.1.0-alpha.2</string>
+    <string name="app_version">Version 0.1.0-alpha.3</string>
+    <string name="render_heading">Display layout</string>
+    <string name="kiosk_mode">16:9 kiosk canvas (1920 × 1080)</string>
+    <string name="rotate_mode">Rotate kiosk canvas to landscape in portrait</string>
+    <string name="desktop_mode">Desktop browser identification</string>
+    <string name="render_info">The kiosk canvas uses a larger WebView layout and scales it proportionally to fit. Black bars may remain. Turn kiosk mode off for the native device layout.</string>
+    <string name="zoom_label">Display zoom</string>
+    <string name="zoom_value">Display zoom: %1$d%%</string>
+    <string name="zoom_info">100% fits the entire canvas. Higher values may crop the edges.</string>
+    <string name="connecting">Connecting to the configured display…</string>
+    <string name="loading_title">Loading InfoDisplay</string>
+    <string name="offline_title">InfoDisplay unavailable</string>
+    <string name="offline_detail">The display server cannot be reached.</string>
+    <string name="retry_countdown">Reconnecting in %1$d s</string>
 </resources>

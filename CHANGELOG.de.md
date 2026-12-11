@@ -2,6 +2,14 @@
 
 [English](CHANGELOG.md)
 
+## 0.1.0-alpha.3 — 2026-12-11
+- Native Offline-Anzeige mit Uhrzeit, Datum, Server-Herkunft ohne Schlüssel, Wiederverbindungs-Countdown und Lade-Timeout.
+- Regelmäßige Erreichbarkeitsprüfung ohne Neuladen erreichbarer Seiten.
+- Optionale proportionale 1920 × 1080-Kioskfläche, lokale Querformatdrehung, natives Layout, Desktop-Kennung und Zoom.
+- Neues geometrisches Wolf-/Display-App-Symbol mit adaptivem Launcher-Icon.
+- OLED-Einbrennschutz und Client-Zertifikate bleiben erhalten.
+- Darstellungs-, Erreichbarkeits- und mTLS-Tests auf echten Geräten ausstehend.
+
 ## 0.1.0-alpha.2 — 2026-12-11
 - Optionaler OLED-Einbrennschutz durch minütliche Pixelverschiebung ohne Seiten-Neuladen, standardmäßig aktiv.
 - Hinweise zur Anzeige-URL und Schaltfläche für den Standardpfad /infodisplay/ unter Beibehaltung von Query und Fragment.

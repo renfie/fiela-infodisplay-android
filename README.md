@@ -2,7 +2,7 @@
 
 [Deutsch](README.de.md) | [Changelog](CHANGELOG.md) | [Änderungen](CHANGELOG.de.md)
 
-Native Android DreamService client for the existing Fiela InfoDisplay web server. Version 0.1.0-alpha.2 is an experimental developer build, not a production release.
+Native Android DreamService client for the existing Fiela InfoDisplay web server. Version 0.1.0-alpha.3 is an experimental developer build, not a production release.
 
 ## Setup
 1. Download the debug APK artifact from a successful developer [Actions run](https://github.com/renfie/fiela-infodisplay-android/actions), unzip and install the APK. Alternatively run `./gradlew :app:assembleDebug` (JDK 17, Android SDK 36).
@@ -16,6 +16,11 @@ Android 5+ is the declared minimum; real device compatibility, especially Samsun
 Use the full kiosk page URL, normally ending in /infodisplay/, including any required display key or fragment. The web server root can serve a different site. The standard path button appends the path only on request, leaving custom paths intact. Never publish your display key in an issue or log.
 
 Optional pixel shifting (enabled by default) moves the whole display every minute within a 6 dp safety margin without reloading the web page. Disable it for edge-to-edge output. Scrollbar indicators are hidden, but webpage layout and scene timing remain the server's responsibility. Pixel shifting reduces risk, not a guarantee against OLED burn-in. Use low brightness and screen-off periods.
+
+## Display modes and offline screen
+The default 16:9 kiosk mode measures the WebView at a virtual 1920 × 1080 CSS-pixel canvas (density adjusted), then fits it proportionally to the screen. Portrait devices can rotate the canvas locally, without forcing a system orientation. Disable kiosk mode for the native responsive layout. Optional desktop user agent and zoom from 80–120% are available. At 100% the canvas fits, with black bars when needed; higher zoom can crop. Actual viewport behavior depends on the website and WebView.
+
+The offline screen shows local date/time, server origin (no display token), reason and a 15-second retry countdown on network/5xx failures. It also checks the loaded page every 20 seconds using same-origin HEAD requests in the existing WebView TLS session and retries on failure. TLS trust or missing client certificate errors require correction in settings. The server and its scene configuration are unchanged.
 
 ## External HTTPS with mutual TLS
 Install a personal PKCS#12 (.p12/.pfx) client certificate including the private key in Android's user credential store using system settings. In the app save the HTTPS display URL, choose the client certificate, and approve Android's KeyChain chooser. Selection is scoped to the exact HTTPS host and port, reset when the origin changes; no private key or certificate file is stored by the app. If a certificate is needed but missing, exit and select it in settings. After replacing a certificate, clear the selection and choose again.
