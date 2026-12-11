@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md)
 
+## 0.1.0 — 2026-12-11
+- Doppeltipp beendet den interaktiven Bildschirmschoner; Zurück-Taste behandelt.
+- Standardpfad-Hinweis und Schaltfläche entfernt; URL bleibt unverändert.
+- Verbindungstest im Vordergrund mit Zertifikatsauswahl anhand der Serveranfrage, Gültigkeitsprüfung und HTTP-/TLS-Diagnose.
+- Nummerierter Release-Quellstand; Produktionssignatur und Geräteprüfung noch ausstehend.
+
 ## 0.1.0-alpha.3 — 2026-12-11
 - Build-Korrekturen: gültige Launcher-Ressourcen und ausgeschriebene Prozentangaben in beiden Sprachen; Lint bleibt aktiviert.
 - Native Offline-Anzeige mit Uhrzeit, Datum, Server-Herkunft ohne Schlüssel, Wiederverbindungs-Countdown und Lade-Timeout.

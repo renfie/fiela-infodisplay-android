@@ -4,7 +4,7 @@
     <string name="url_label">Anzeige-URL (nicht die API)</string>
     <string name="brightness">Helligkeit</string>
     <string name="brightness_value">Helligkeit: %1$d%%</string>
-    <string name="interactive">Touch-Bedienung erlauben (Zurück oder Ein/Aus zum Beenden)</string>
+    <string name="interactive">Touch-Bedienung erlauben (Doppeltipp oder Zurück zum Beenden)</string>
     <string name="save">Einstellungen speichern</string>
     <string name="saved">Einstellungen gespeichert</string>
     <string name="cert_explanation">Für externen HTTPS-Zugriff mit mTLS zuerst das persönliche PKCS#12-Zertifikat in Android installieren und anschließend hier auswählen. Private Schlüssel bleiben im Android-Zertifikatsspeicher.</string>
@@ -20,11 +20,9 @@
     <string name="access_error">Server verweigert den Zugriff. URL, Anmeldung und Client-Zertifikat prüfen.</string>
     <string name="tls_error">TLS-Prüfung des Servers fehlgeschlagen. Hostname, Zertifikat und Vertrauenskette prüfen.</string>
     <string name="cert_required">Client-Zertifikat erforderlich oder nicht verfügbar. Beenden und in Fiela InfoDisplay ein Zertifikat auswählen.</string>
-    <string name="url_explanation">Vollständige Anzeige-URL eintragen, normalerweise mit /infodisplay/. Einen eventuell vorhandenen Anzeige-Schlüssel aus der Kiosk-URL übernehmen. Die Server-Startseite kann eine andere Webseite anzeigen.</string>
-    <string name="standard_path">Standard-InfoDisplay-Pfad ergänzen</string>
     <string name="pixel_shift">OLED-Einbrennschutz (Pixelverschiebung)</string>
     <string name="pixel_shift_info">Verschiebt die gesamte Anzeige jede Minute um bis zu 6 dp, ohne neu zu laden. Ein kleiner schwarzer Rand verhindert das Abschneiden. Das reduziert das Einbrennrisiko, verhindert es aber nicht vollständig. Geringe Helligkeit und Display-Pausen nutzen.</string>
-    <string name="app_version">Version 0.1.0-alpha.3</string>
+    <string name="app_version">Version 0.1.0</string>
     <string name="render_heading">Darstellung</string>
     <string name="kiosk_mode">16:9-Kioskfläche (1920 × 1080)</string>
     <string name="rotate_mode">Kioskfläche im Hochformat ins Querformat drehen</string>
@@ -38,4 +36,16 @@
     <string name="offline_title">InfoDisplay nicht erreichbar</string>
     <string name="offline_detail">Der Anzeigeserver ist momentan nicht erreichbar.</string>
     <string name="retry_countdown">Erneuter Verbindungsversuch in %1$d s</string>
+    <string name="connection_test">Verbindung / Client-Zertifikat testen</string>
+    <string name="test_again">Erneut testen / Zertifikat auswählen</string>
+    <string name="test_close">Test schließen</string>
+    <string name="cert_requested">Server fordert ein Client-Zertifikat an. Bitte in Android auswählen.</string>
+    <string name="cert_supplied">Client-Zertifikat bereitgestellt. Warte auf die Serverantwort…</string>
+    <string name="test_cert_ok">Seite nach Client-Zertifikatsauswahl geladen.</string>
+    <string name="test_page_ok">Seite geladen. Keine neue Client-Zertifikatsanfrage erkannt.</string>
+    <string name="test_http_error">Server meldet HTTP %1$d. Proxy und Client-Zertifikat prüfen.</string>
+    <string name="test_network_error">Verbindungsfehler %1$d: %2$s</string>
+    <string name="redirect_blocked">Weiterleitung zu anderem Server blockiert. Endgültige Anzeige-URL eintragen.</string>
+    <string name="tls_handshake">TLS-Verbindungsaufbau fehlgeschlagen. Verbindungstest in den Einstellungen starten.</string>
+    <string name="cert_rejected">HTTPS-Zugriff verweigert (HTTP 400). Verbindungs- und Zertifikatstest starten.</string>
 </resources>

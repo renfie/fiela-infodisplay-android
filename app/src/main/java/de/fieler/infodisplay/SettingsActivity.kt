@@ -41,15 +41,9 @@ class SettingsActivity : Activity() {
         label(R.string.url_label)
         url = EditText(this).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
-            setSingleLine(true); hint = "https://display.example.org/infodisplay/"; setText(config.url)
+            setSingleLine(true); hint = "https://display.example.org/"; setText(config.url)
         }
         root.addView(url)
-        label(R.string.url_explanation)
-        button(R.string.standard_path) {
-            val result = standardDisplayUrl(url.text.toString())
-            if (result == null) url.error = getString(R.string.invalid_url)
-            else { url.setText(result); url.setSelection(result.length) }
-        }
         brightnessLabel = label(R.string.brightness)
         brightness = SeekBar(this).apply { max = 99; progress = config.brightness - 1 }
         root.addView(brightness)
@@ -109,6 +103,9 @@ class SettingsActivity : Activity() {
         button(R.string.cert_clear) {
             config.setAlias(null); WebView.clearClientCertPreferences { refreshCert() }
         }
+        button(R.string.connection_test) {
+            if (save()) startActivity(Intent(this, ConnectionTestActivity::class.java))
+        }
         button(R.string.system_settings) {
             if (save()) {
                 try { startActivity(Intent(Settings.ACTION_DREAM_SETTINGS)) }
@@ -118,6 +115,11 @@ class SettingsActivity : Activity() {
         label(R.string.system_manual)
         label(R.string.app_version)
         setContentView(ScrollView(this).apply { addView(root) })
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::certStatus.isInitialized) refreshCert()
     }
 
     private fun save(): Boolean {

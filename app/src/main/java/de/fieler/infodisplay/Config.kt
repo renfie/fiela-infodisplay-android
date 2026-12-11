@@ -39,16 +39,3 @@ internal class Config(context: Context) {
     }
     fun setAlias(alias: String?) { prefs.edit().putString("alias", alias).apply() }
 }
-
-/** Add the standard display path only when the user explicitly requests it.
- * Preserve the raw query and fragment (including display keys). Never rewrite a custom path.
- */
-internal fun standardDisplayUrl(value: String): String? {
-    val input = value.trim()
-    if (Origin.parse(input) == null) return null
-    val uri = URI(input)
-    if (!uri.rawPath.isNullOrEmpty() && uri.rawPath != "/") return input
-    return uri.scheme + "://" + uri.rawAuthority + "/infodisplay/" +
-        (uri.rawQuery?.let { "?" + it } ?: "") +
-        (uri.rawFragment?.let { "#" + it } ?: "")
-}

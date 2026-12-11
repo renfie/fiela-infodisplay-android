@@ -4,7 +4,7 @@
     <string name="url_label">Display URL (not the API)</string>
     <string name="brightness">Brightness</string>
     <string name="brightness_value">Brightness: %1$d%%</string>
-    <string name="interactive">Allow touch interaction (use Back or Power to exit)</string>
+    <string name="interactive">Allow touch interaction (double-tap or Back to exit)</string>
     <string name="save">Save settings</string>
     <string name="saved">Settings saved</string>
     <string name="cert_explanation">For external HTTPS access with mutual TLS, install your personal PKCS#12 certificate in Android first, then select it here. Private keys remain in Android KeyChain.</string>
@@ -20,11 +20,9 @@
     <string name="access_error">Server denied access. Check the URL, login and client certificate.</string>
     <string name="tls_error">Server TLS validation failed. Check the hostname, certificate and trust chain.</string>
     <string name="cert_required">Client certificate required or unavailable. Exit and select a certificate in Fiela InfoDisplay settings.</string>
-    <string name="url_explanation">Use the full display page URL, normally ending in /infodisplay/. Keep any display key from the existing kiosk URL. A server root may show an unrelated website.</string>
-    <string name="standard_path">Add standard InfoDisplay path</string>
     <string name="pixel_shift">OLED burn-in protection (pixel shift)</string>
     <string name="pixel_shift_info">Moves the entire display by up to 6 dp every minute without reloading. A small black margin prevents clipping. This reduces but cannot eliminate burn-in; use low brightness and screen-off periods.</string>
-    <string name="app_version">Version 0.1.0-alpha.3</string>
+    <string name="app_version">Version 0.1.0</string>
     <string name="render_heading">Display layout</string>
     <string name="kiosk_mode">16:9 kiosk canvas (1920 × 1080)</string>
     <string name="rotate_mode">Rotate kiosk canvas to landscape in portrait</string>
@@ -38,4 +36,16 @@
     <string name="offline_title">InfoDisplay unavailable</string>
     <string name="offline_detail">The display server cannot be reached.</string>
     <string name="retry_countdown">Reconnecting in %1$d s</string>
+    <string name="connection_test">Test connection / client certificate</string>
+    <string name="test_again">Test again / choose certificate</string>
+    <string name="test_close">Close test</string>
+    <string name="cert_requested">Server requested a client certificate. Choose the certificate in Android.</string>
+    <string name="cert_supplied">Client certificate supplied. Waiting for the server response…</string>
+    <string name="test_cert_ok">Page loaded after client certificate selection.</string>
+    <string name="test_page_ok">Page loaded. No new client certificate request was observed.</string>
+    <string name="test_http_error">Server returned HTTP %1$d. Check the proxy and client certificate.</string>
+    <string name="test_network_error">Connection error %1$d: %2$s</string>
+    <string name="redirect_blocked">Redirect to a different server blocked. Configure the final display URL.</string>
+    <string name="tls_handshake">TLS handshake failed. Run the connection test in settings.</string>
+    <string name="cert_rejected">HTTPS access refused (HTTP 400). Run the connection and certificate test.</string>
 </resources>

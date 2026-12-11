@@ -2,6 +2,12 @@
 
 [Deutsch](CHANGELOG.de.md)
 
+## 0.1.0 — 2026-12-11
+- Double-tap to dismiss an interactive dream; Back handling.
+- Remove standard path hint and helper; URLs remain unchanged.
+- Foreground connection test with server-requested certificate selection, key validity check and HTTP/TLS diagnostics.
+- Numbered release source; production signing and device verification still outstanding.
+
 ## 0.1.0-alpha.3 — 2026-12-11
 - Build fixes: valid launcher resources and literal percentage text in both languages; Lint remains enabled.
 - Native offline screen with clock, date, safe server origin, retry countdown and load timeout.

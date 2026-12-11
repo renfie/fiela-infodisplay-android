@@ -2,18 +2,18 @@
 
 [Deutsch](README.de.md) | [Changelog](CHANGELOG.md) | [Änderungen](CHANGELOG.de.md)
 
-Native Android DreamService client for the existing Fiela InfoDisplay web server. Version 0.1.0-alpha.3 is an experimental developer build, not a production release.
+Native Android DreamService client for the existing Fiela InfoDisplay web server. Version 0.1.0. Device validation of touch and mutual TLS is still pending.
 
 ## Setup
-1. Download the debug APK artifact from a successful developer [Actions run](https://github.com/renfie/fiela-infodisplay-android/actions), unzip and install the APK. Alternatively run `./gradlew :app:assembleDebug` (JDK 17, Android SDK 36).
+1. Download the debug APK artifact from a successful [Actions run](https://github.com/renfie/fiela-infodisplay-android/actions), unzip and install the APK. Alternatively run `./gradlew :app:assembleDebug` (JDK 17, Android SDK 36).
 2. Enter the actual display page URL, not the API or admin URL. HTTP for trusted local networks and HTTPS are supported. No server URL or credentials are bundled.
 3. Save settings, open Android screensaver settings, select Fiela InfoDisplay, and select charging if offered by the device.
-4. Connect power and let the normal display timeout occur. Press Power or tap to exit in non-interactive mode; use Back or Power in interactive mode.
+4. Connect power and let the normal display timeout occur. Press Power or tap to exit in non-interactive mode; double-tap, Back or Power in interactive mode.
 
 Android 5+ is the declared minimum; real device compatibility, especially Samsung One UI / Android 12, has not yet been verified. A manually switched-off screen may not start the screensaver.
 
 ## Display URL and OLED protection
-Use the full kiosk page URL, normally ending in /infodisplay/, including any required display key or fragment. The web server root can serve a different site. The standard path button appends the path only on request, leaving custom paths intact. Never publish your display key in an issue or log.
+Use the full kiosk page URL, including any required display key or fragment. The app does not rewrite the address. Never publish your display key in an issue or log.
 
 Optional pixel shifting (enabled by default) moves the whole display every minute within a 6 dp safety margin without reloading the web page. Disable it for edge-to-edge output. Scrollbar indicators are hidden, but webpage layout and scene timing remain the server's responsibility. Pixel shifting reduces risk, not a guarantee against OLED burn-in. Use low brightness and screen-off periods.
 
@@ -23,14 +23,14 @@ The default 16:9 kiosk mode measures the WebView at a virtual 1920 × 1080 CSS-p
 The offline screen shows local date/time, server origin (no display token), reason and a 15-second retry countdown on network/5xx failures. It also checks the loaded page every 20 seconds using same-origin HEAD requests in the existing WebView TLS session and retries on failure. TLS trust or missing client certificate errors require correction in settings. The server and its scene configuration are unchanged.
 
 ## External HTTPS with mutual TLS
-Install a personal PKCS#12 (.p12/.pfx) client certificate including the private key in Android's user credential store using system settings. In the app save the HTTPS display URL, choose the client certificate, and approve Android's KeyChain chooser. Selection is scoped to the exact HTTPS host and port, reset when the origin changes; no private key or certificate file is stored by the app. If a certificate is needed but missing, exit and select it in settings. After replacing a certificate, clear the selection and choose again.
+Install a personal PKCS#12 (.p12/.pfx) client certificate including the private key in Android's user credential store using system settings. In the app save the HTTPS display URL, choose the client certificate, and approve Android's KeyChain chooser. Selection is scoped to the exact HTTPS host and port, reset when the origin changes; no private key or certificate file is stored by the app. If a certificate is needed but missing, exit and select it in settings. Use Test connection / client certificate to let Android choose a certificate based on the actual TLS request and show HTTP/TLS errors. After replacing a certificate, clear the selection and test again.
 
-Server certificate validation is never bypassed. Use a valid hostname and a trusted server certificate; a private CA may require a separate trust configuration (not included in this alpha). Redirects to different origins are intentionally blocked. Do not use HTTP over untrusted networks.
+Server certificate validation is never bypassed. Use a valid hostname and a trusted server certificate; a private CA may require a separate trust configuration (not included in this version). Redirects to different origins are intentionally blocked. Do not use HTTP over untrusted networks.
 
 ## Development
 - developer: debug APK builds with GitHub Actions
-- main: reserved for validated releases
-- No production signing key or released APK yet.
+- main: numbered release source and debug test builds
+- Production signing requires a dedicated signing key; Actions debug APKs are not production-signed.
 - Server scene configuration remains unchanged. Reconnect retries cover main-page network failures and HTTP 5xx; an already loaded page's live connection is managed by the web app. Separate device management is not included yet.
 
 ## License

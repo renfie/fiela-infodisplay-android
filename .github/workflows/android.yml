@@ -1,7 +1,7 @@
 name: Android debug APK
 on:
   push:
-    branches: [developer]
+    branches: [developer, main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +27,6 @@ jobs:
           if [ -f "$report" ]; then cat "$report"; fi
       - uses: actions/upload-artifact@v4
         with:
-          name: fiela-infodisplay-0.1.0-alpha.3-debug
+          name: fiela-infodisplay-0.1.0-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error

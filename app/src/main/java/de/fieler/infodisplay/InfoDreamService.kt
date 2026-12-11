@@ -7,9 +7,11 @@ import android.net.http.SslError
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import android.security.KeyChain
 import android.service.dreams.DreamService
 import android.view.View
+import android.view.MotionEvent
+import android.view.GestureDetector
+import android.view.KeyEvent
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.webkit.*
@@ -36,6 +38,7 @@ class InfoDreamService : DreamService() {
     private var epoch = 0
     private var lastNetwork = true
     private lateinit var config: Config
+    private var gestures: GestureDetector? = null
 
     private val shift = object : Runnable {
         override fun run() {
@@ -77,6 +80,10 @@ class InfoDreamService : DreamService() {
         super.onAttachedToWindow()
         config = Config(this)
         isInteractive = config.interactive
+        gestures = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onDown(e: MotionEvent): Boolean = true
+            override fun onDoubleTap(e: MotionEvent): Boolean { finish(); return true }
+        })
         isFullscreen = true
         isScreenBright = true
         window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -128,7 +135,10 @@ class InfoDreamService : DreamService() {
                     status?.visibility = View.GONE
                 }
                 override fun onReceivedError(v: WebView, request: WebResourceRequest, error: WebResourceError) {
-                    if (request.isForMainFrame && (loaded || loading)) fail(R.string.offline_detail,true)
+                    if (request.isForMainFrame && (loaded || loading)) {
+                        if (error.errorCode == ERROR_FAILED_SSL_HANDSHAKE) fail(R.string.tls_handshake,false)
+                        else fail(R.string.offline_detail,true)
+                    }
                 }
                 @Suppress("DEPRECATION")
                 override fun onReceivedError(v: WebView, errorCode: Int, description: String, failingUrl: String) {
@@ -137,7 +147,7 @@ class InfoDreamService : DreamService() {
                 override fun onReceivedHttpError(v: WebView, request: WebResourceRequest, error: WebResourceResponse) {
                     if (!request.isForMainFrame || (!loaded && !loading)) return
                     if (error.statusCode >= 500) fail(R.string.offline_detail,true)
-                    else if (error.statusCode in 400..499) fail(R.string.access_error,false)
+                    else if (error.statusCode in 400..499) fail(if (error.statusCode == 400 && config.origin?.scheme == "https") R.string.cert_rejected else R.string.access_error,false)
                 }
                 override fun onReceivedSslError(v: WebView, h: SslErrorHandler, error: SslError) {
                     h.cancel()
@@ -154,19 +164,14 @@ class InfoDreamService : DreamService() {
                         request.ignore(); fail(R.string.cert_required,false); return
                     }
                     val token = epoch
-                    Thread {
-                        val key = try { KeyChain.getPrivateKey(this@InfoDreamService,alias) } catch (_: Exception) { null }
-                        val chain = try { KeyChain.getCertificateChain(this@InfoDreamService,alias) } catch (_: Exception) { null }
-                        handler.post {
-                            if (web !== v || !active) return@post
-                            if (token != epoch) { request.ignore(); return@post }
-                            if (config.origin == origin && config.alias == alias && key != null && !chain.isNullOrEmpty()) {
-                                request.proceed(key,chain)
-                            } else {
-                                request.ignore(); fail(R.string.cert_required,false)
-                            }
+                    ClientCertificates.load(this@InfoDreamService,alias) { credential ->
+                        if (web !== v || !active || token != epoch) { request.ignore(); return@load }
+                        if (config.origin == origin && config.alias == alias && credential != null) {
+                            request.proceed(credential.key,credential.chain)
+                        } else {
+                            request.ignore(); fail(R.string.cert_required,false)
                         }
-                    }.start()
+                    }
                 }
             }
         }
@@ -177,6 +182,21 @@ class InfoDreamService : DreamService() {
         panel.overlay = status
         panel.addView(status)
         setContentView(frame)
+    }
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        if (!::config.isInitialized || !config.interactive) return super.dispatchTouchEvent(event)
+        if (gestures?.onTouchEvent(event) == true && event.actionMasked == MotionEvent.ACTION_DOWN) {
+            // Still forward the first tap to the WebView; a second tap also dismisses the dream.
+        }
+        return super.dispatchTouchEvent(event)
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode == KeyEvent.KEYCODE_BACK && event.action == KeyEvent.ACTION_UP) {
+            finish(); return true
+        }
+        return super.dispatchKeyEvent(event)
     }
 
     private fun refreshStatus() {
@@ -277,7 +297,7 @@ class InfoDreamService : DreamService() {
             (v.parent as? ViewGroup)?.removeView(v)
             v.destroy()
         }
-        web = null; status = null; content = null
+        web = null; status = null; content = null; gestures = null
         super.onDetachedFromWindow()
     }
 }
