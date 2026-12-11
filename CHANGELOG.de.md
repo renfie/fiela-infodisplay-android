@@ -3,6 +3,7 @@
 [English](CHANGELOG.md)
 
 ## 0.1.0-alpha.3 — 2026-12-11
+- Build-Korrekturen: gültige Launcher-Ressourcen und ausgeschriebene Prozentangaben in beiden Sprachen; Lint bleibt aktiviert.
 - Native Offline-Anzeige mit Uhrzeit, Datum, Server-Herkunft ohne Schlüssel, Wiederverbindungs-Countdown und Lade-Timeout.
 - Regelmäßige Erreichbarkeitsprüfung ohne Neuladen erreichbarer Seiten.
 - Optionale proportionale 1920 × 1080-Kioskfläche, lokale Querformatdrehung, natives Layout, Desktop-Kennung und Zoom.

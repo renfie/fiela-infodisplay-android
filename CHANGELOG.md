@@ -3,6 +3,7 @@
 [Deutsch](CHANGELOG.de.md)
 
 ## 0.1.0-alpha.3 — 2026-12-11
+- Build fixes: valid launcher resources and literal percentage text in both languages; Lint remains enabled.
 - Native offline screen with clock, date, safe server origin, retry countdown and load timeout.
 - Periodic same-origin reachability probe without reloading successful pages.
 - Optional 1920 × 1080 proportional kiosk canvas, local landscape rotation, native layout, desktop identification and zoom.

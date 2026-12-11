@@ -32,7 +32,7 @@
     <string name="render_info">Die Kioskfläche nutzt einen größeren WebView-Layoutbereich und passt ihn proportional an. Schwarze Balken sind möglich. Für das native Geräteformat den Kioskmodus deaktivieren.</string>
     <string name="zoom_label">Anzeigezoom</string>
     <string name="zoom_value">Anzeigezoom: %1$d%%</string>
-    <string name="zoom_info">100 % zeigt die vollständige Fläche. Höhere Werte können die Ränder abschneiden.</string>
+    <string name="zoom_info">Bei 100 Prozent ist die vollständige Fläche sichtbar. Höhere Werte können die Ränder abschneiden.</string>
     <string name="connecting">Verbindung zur konfigurierten Anzeige wird aufgebaut…</string>
     <string name="loading_title">InfoDisplay wird geladen</string>
     <string name="offline_title">InfoDisplay nicht erreichbar</string>

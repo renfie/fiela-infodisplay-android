@@ -32,7 +32,7 @@
     <string name="render_info">The kiosk canvas uses a larger WebView layout and scales it proportionally to fit. Black bars may remain. Turn kiosk mode off for the native device layout.</string>
     <string name="zoom_label">Display zoom</string>
     <string name="zoom_value">Display zoom: %1$d%%</string>
-    <string name="zoom_info">100% fits the entire canvas. Higher values may crop the edges.</string>
+    <string name="zoom_info">At 100 percent, the entire canvas fits. Higher values may crop the edges.</string>
     <string name="connecting">Connecting to the configured display…</string>
     <string name="loading_title">Loading InfoDisplay</string>
     <string name="offline_title">InfoDisplay unavailable</string>
