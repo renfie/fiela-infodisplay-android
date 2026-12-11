@@ -20,6 +20,11 @@ jobs:
           packages: "platform-tools platforms;android-36 build-tools;36.0.0"
           log-accepted-android-sdk-licenses: false
       - run: ./gradlew --no-daemon :app:assembleDebug :app:lintDebug
+      - name: Print full lint report on failure
+        if: failure()
+        run: |
+          report=app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+          if [ -f "$report" ]; then cat "$report"; fi
       - uses: actions/upload-artifact@v4
         with:
           name: fiela-infodisplay-0.1.0-alpha.3-debug
