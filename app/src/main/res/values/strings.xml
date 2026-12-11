@@ -22,7 +22,7 @@
     <string name="cert_required">Client certificate required or unavailable. Exit and select a certificate in Fiela InfoDisplay settings.</string>
     <string name="pixel_shift">OLED burn-in protection (pixel shift)</string>
     <string name="pixel_shift_info">Moves the entire display by up to 6 dp every minute without reloading. A small black margin prevents clipping. This reduces but cannot eliminate burn-in; use low brightness and screen-off periods.</string>
-    <string name="app_version">Version 0.1.0</string>
+    <string name="app_version">Version 0.1.2</string>
     <string name="render_heading">Display layout</string>
     <string name="kiosk_mode">16:9 kiosk canvas (1920 × 1080)</string>
     <string name="rotate_mode">Rotate kiosk canvas to landscape in portrait</string>
@@ -48,4 +48,8 @@
     <string name="redirect_blocked">Redirect to a different server blocked. Configure the final display URL.</string>
     <string name="tls_handshake">TLS handshake failed. Run the connection test in settings.</string>
     <string name="cert_rejected">HTTPS access refused (HTTP 400). Run the connection and certificate test.</string>
+    <string name="section_server">Connection</string>
+    <string name="section_screen">Screen</string>
+    <string name="section_security">Client certificate</string>
+    <string name="section_android">Android screensaver</string>
 </resources>

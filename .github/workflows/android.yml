@@ -1,7 +1,7 @@
 name: Android debug APK
 on:
   push:
-    branches: [developer, main]
+    branches: [developer]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,6 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
+    if: github.ref == 'refs/heads/developer'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -46,6 +47,6 @@ jobs:
           if [ -f "$report" ]; then cat "$report"; fi
       - uses: actions/upload-artifact@v4
         with:
-          name: fiela-infodisplay-0.1.0-debug
+          name: fiela-infodisplay-0.1.2-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error

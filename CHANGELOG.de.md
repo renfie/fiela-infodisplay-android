@@ -2,6 +2,13 @@
 
 [English](CHANGELOG.md)
 
+## 0.1.2 — 2026-12-11
+- Freundlicher hellblauer Einstellungshintergrund, weiße gruppierte Karten und bessere Kontraste.
+- Feste Speichern-Schaltfläche oberhalb der Tastatur; Fertig-Taste speichert und schließt die Tastatur.
+- Berücksichtigung von Systemleisten und Tastatur auf neueren Android-Versionen; Größenanpassung auf älteren Geräten.
+- Signierte Releases auf main; Debug-Builds ausschließlich auf developer.
+- Zweisprachige Dokumentation aktualisiert. Bestehende Einstellungen, Bildschirmschoner und Zertifikatsverhalten bleiben unverändert.
+
 ## 0.1.0 — 2026-12-11
 - Doppeltipp beendet den interaktiven Bildschirmschoner; Zurück-Taste behandelt.
 - Standardpfad-Hinweis und Schaltfläche entfernt; URL bleibt unverändert.

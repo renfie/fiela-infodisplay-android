@@ -2,12 +2,12 @@
 
 [English](README.md) | [Änderungen](CHANGELOG.de.md) | [Changelog](CHANGELOG.md)
 
-Nativer Android-Bildschirmschoner (DreamService) für den vorhandenen Fiela-InfoDisplay-Server. Version 0.1.0. Geräteprüfung von Touch-Bedienung und mTLS steht noch aus.
+Nativer Android-Bildschirmschoner (DreamService) für den vorhandenen Fiela-InfoDisplay-Server. Version 0.1.2. Geräteprüfung von Touch-Bedienung und mTLS steht noch aus.
 
 ## Einrichtung
-1. Debug-APK aus einem erfolgreichen [GitHub-Actions-Lauf](https://github.com/renfie/fiela-infodisplay-android/actions) herunterladen, ZIP entpacken und APK installieren. Alternativ mit JDK 17 und Android SDK 36: `./gradlew :app:assembleDebug`.
+1. Die signierte APK unter [Releases](https://github.com/renfie/fiela-infodisplay-android/releases) herunterladen und installieren. Testbuilds bleiben im Entwicklerzweig über Actions verfügbar.
 2. Die tatsächliche Anzeige-URL eintragen, nicht die API- oder Admin-Adresse. HTTP im vertrauenswürdigen Heimnetz und HTTPS werden unterstützt. Keine fest hinterlegte Serveradresse oder Zugangsdaten.
-3. Speichern und Android-Bildschirmschoner öffnen, Fiela InfoDisplay auswählen. Falls vorhanden, Start beim Laden einstellen.
+3. Über die feste Schaltfläche oberhalb der Tastatur oder die Fertig-Taste der Tastatur speichern und Android-Bildschirmschoner öffnen, Fiela InfoDisplay auswählen. Falls vorhanden, Start beim Laden einstellen.
 4. Strom anschließen und automatischen Bildschirm-Timeout abwarten. Bei deaktivierter Touch-Bedienung beendet Berührung die Anzeige; ansonsten Doppeltipp, Zurück oder Ein/Aus verwenden.
 
 Mindestanforderung laut Projektkonfiguration Android 5. Die Funktion auf echten Geräten, insbesondere Samsung One UI und Android 12, ist noch zu testen. Manuelles Ausschalten startet den Bildschirmschoner gegebenenfalls nicht.
@@ -29,12 +29,12 @@ Die TLS-Serverprüfung bleibt aktiv. Hostname und Vertrauenskette müssen stimme
 
 ## Entwicklung
 - developer: Debug-APK über GitHub Actions
-- main: nummerierte Release-Quellstände und Debug-Testbuilds
+- main: ausschließlich signierte Releases
 - Der Workflow Signed Android release auf main veröffentlicht eine APK und SHA-256-Prüfsumme nur mit konfiguriertem eigenem Signaturschlüssel; Actions-Debug-APKs sind nicht produktiv signiert.
 - Szenen und Inhalte verbleiben auf dem Server. Wiederverbindung nach Netzwerkfehlern beim Laden der Hauptseite und HTTP 5xx; Live-Verbindungen einer bereits geladenen Seite verwaltet die Webseite. Zentrale Geräteverwaltung folgt separat.
 
 ## Release-Signatur
-Unter den Actions-Secrets des Repositorys `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` und `ANDROID_KEY_PASSWORD` hinterlegen. Einen eigenen gesicherten Signaturschlüssel verwenden und nie einchecken. Der Release-Workflow auf main startet bei Versionsänderungen oder manuell; ohne Secrets wird nichts veröffentlicht. Bei der ersten produktiv signierten Installation muss gegebenenfalls die Debug-App deinstalliert werden. Einstellungen vorher notieren.
+Unter den Actions-Secrets des Repositorys `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` und `ANDROID_KEY_PASSWORD` hinterlegen. Einen eigenen gesicherten Signaturschlüssel verwenden und nie einchecken. Der Release-Workflow auf main startet bei Versionsänderungen oder manuell; fehlende Secrets führen zu einer eindeutigen Fehlermeldung. Bei der ersten produktiv signierten Installation muss gegebenenfalls die Debug-App deinstalliert werden. Einstellungen vorher notieren.
 
 ## Lizenz
 MIT. Technische Grundlage: [ExtTrace/web-screensaver-android](https://github.com/ExtTrace/web-screensaver-android). Siehe LICENSE und THIRD_PARTY_NOTICES.md.

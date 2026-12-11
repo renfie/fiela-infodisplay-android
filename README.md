@@ -2,12 +2,12 @@
 
 [Deutsch](README.de.md) | [Changelog](CHANGELOG.md) | [Änderungen](CHANGELOG.de.md)
 
-Native Android DreamService client for the existing Fiela InfoDisplay web server. Version 0.1.0. Device validation of touch and mutual TLS is still pending.
+Native Android DreamService client for the existing Fiela InfoDisplay web server. Version 0.1.2. Device validation of touch and mutual TLS is still pending.
 
 ## Setup
-1. Download the debug APK artifact from a successful [Actions run](https://github.com/renfie/fiela-infodisplay-android/actions), unzip and install the APK. Alternatively run `./gradlew :app:assembleDebug` (JDK 17, Android SDK 36).
+1. Download the signed APK from [Releases](https://github.com/renfie/fiela-infodisplay-android/releases) and install it. Developer test builds remain available through Actions.
 2. Enter the actual display page URL, not the API or admin URL. HTTP for trusted local networks and HTTPS are supported. No server URL or credentials are bundled.
-3. Save settings, open Android screensaver settings, select Fiela InfoDisplay, and select charging if offered by the device.
+3. Use the fixed Save settings button above the keyboard or the keyboard Done action to save settings, open Android screensaver settings, select Fiela InfoDisplay, and select charging if offered by the device.
 4. Connect power and let the normal display timeout occur. Press Power or tap to exit in non-interactive mode; double-tap, Back or Power in interactive mode.
 
 Android 5+ is the declared minimum; real device compatibility, especially Samsung One UI / Android 12, has not yet been verified. A manually switched-off screen may not start the screensaver.
@@ -29,12 +29,12 @@ Server certificate validation is never bypassed. Use a valid hostname and a trus
 
 ## Development
 - developer: debug APK builds with GitHub Actions
-- main: numbered release source and debug test builds
+- main: signed releases only
 - The Signed Android release workflow on main publishes an APK and SHA-256 checksum only when a dedicated signing key is configured; Actions debug APKs are not production-signed.
 - Server scene configuration remains unchanged. Reconnect retries cover main-page network failures and HTTP 5xx; an already loaded page's live connection is managed by the web app. Separate device management is not included yet.
 
 ## Release signing
-Configure repository Actions secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Use a dedicated backed-up signing key, never commit it. The main release workflow runs on a version change or manually; without secrets it skips publishing. The first production-signed install may require uninstalling the debug app; record settings first.
+Configure repository Actions secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Use a dedicated backed-up signing key, never commit it. The main release workflow runs on a version change or manually; without secrets it fails with an explicit error. The first production-signed install may require uninstalling the debug app; record settings first.
 
 ## License
 MIT. Based on [ExtTrace/web-screensaver-android](https://github.com/ExtTrace/web-screensaver-android). See LICENSE and THIRD_PARTY_NOTICES.md.

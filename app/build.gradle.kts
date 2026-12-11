@@ -6,8 +6,8 @@ android {
         applicationId = "de.fieler.infodisplay"
         minSdk = 21
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.1.0"
+        versionCode = 6
+        versionName = "0.1.2"
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_11; targetCompatibility = JavaVersion.VERSION_11 }
     kotlinOptions { jvmTarget = "11" }

@@ -2,6 +2,13 @@
 
 [Deutsch](CHANGELOG.de.md)
 
+## 0.1.2 — 2026-12-11
+- Friendlier light blue settings background, grouped white cards and improved contrast.
+- Fixed Save button above the keyboard; Done also saves and dismisses the keyboard.
+- Handle system bar and keyboard insets on modern Android; retain resize behavior on older versions.
+- Signed release builds on main; debug builds restricted to developer.
+- Updated bilingual documentation. Existing settings, screensaver and certificate behavior unchanged.
+
 ## 0.1.0 — 2026-12-11
 - Double-tap to dismiss an interactive dream; Back handling.
 - Remove standard path hint and helper; URLs remain unchanged.

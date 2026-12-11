@@ -3,6 +3,15 @@ package de.fieler.infodisplay
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.Typeface
+import android.content.res.ColorStateList
+import android.graphics.drawable.GradientDrawable
+import android.os.Build
+import android.view.View
+import android.view.WindowInsets
+import android.view.WindowManager
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
 import android.os.Bundle
 import android.provider.Settings
 import android.security.KeyChain
@@ -26,27 +35,78 @@ class SettingsActivity : Activity() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         config = Config(this)
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or
+            WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
+        val ink = Color.rgb(27,48,69)
+        val muted = Color.rgb(72,94,113)
+        val accent = Color.rgb(28,92,139)
+        fun rounded(color: Int, radius: Int) = GradientDrawable().apply {
+            setColor(color); cornerRadius = dp(radius).toFloat()
+        }
+        val shell = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                intArrayOf(Color.rgb(238,247,252), Color.rgb(217,235,243)))
+            isFocusableInTouchMode = true
+        }
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.setDecorFitsSystemWindows(false)
+            shell.setOnApplyWindowInsetsListener { view, insets ->
+                val safe = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+                val ime = insets.getInsets(WindowInsets.Type.ime())
+                view.setPadding(safe.left, safe.top, safe.right, maxOf(safe.bottom, ime.bottom))
+                insets
+            }
+        }
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            val p = (20 * resources.displayMetrics.density).toInt()
-            setPadding(p,p,p,p)
-            setBackgroundColor(Color.rgb(17,24,39))
+            setPadding(dp(18),dp(14),dp(18),dp(18))
         }
-        fun label(res: Int) = TextView(this).apply { setText(res); textSize = 16f; root.addView(this) }
+        val scroll = ScrollView(this).apply { isFillViewport = true; addView(root) }
+        shell.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
+        var section = root
+        fun label(res: Int) = TextView(this).apply {
+            setText(res); textSize = 15f; setTextColor(muted)
+            setPadding(0,dp(5),0,dp(5)); section.addView(this)
+        }
+        fun group(title: Int) {
+            section = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                background = rounded(Color.WHITE,18)
+                setPadding(dp(16),dp(12),dp(16),dp(12))
+            }
+            root.addView(section,LinearLayout.LayoutParams(-1,-2).apply { topMargin = dp(12) })
+            label(title).apply {
+                textSize = 19f; setTextColor(ink); setTypeface(typeface,Typeface.BOLD)
+            }
+        }
         fun button(res: Int, action: () -> Unit) {
-            root.addView(Button(this).apply { setText(res); setOnClickListener { action() } })
+            section.addView(Button(this).apply {
+                setText(res); isAllCaps = false; setTextColor(accent)
+                backgroundTintList = ColorStateList.valueOf(Color.rgb(231,241,248))
+                setOnClickListener { action() }
+            })
         }
-        label(R.string.app_name).textSize = 28f
+        label(R.string.app_name).apply {
+            textSize = 28f; setTextColor(ink); setTypeface(typeface,Typeface.BOLD)
+        }
         label(R.string.intro)
+        group(R.string.section_server)
         label(R.string.url_label)
         url = EditText(this).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
             setSingleLine(true); hint = "https://display.example.org/"; setText(config.url)
+            imeOptions = EditorInfo.IME_ACTION_DONE
+            setTextColor(ink)
+            setOnEditorActionListener { _, action, _ ->
+                if (action == EditorInfo.IME_ACTION_DONE) { saveAndDismissKeyboard(); true } else false
+            }
         }
-        root.addView(url)
+        section.addView(url)
+        group(R.string.section_screen)
         brightnessLabel = label(R.string.brightness)
         brightness = SeekBar(this).apply { max = 99; progress = config.brightness - 1 }
-        root.addView(brightness)
+        section.addView(brightness)
         fun updateBrightness() { brightnessLabel.text = getString(R.string.brightness_value, brightness.progress + 1) }
         brightness.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(s: SeekBar?, p: Int, user: Boolean) = updateBrightness()
@@ -55,22 +115,22 @@ class SettingsActivity : Activity() {
         })
         updateBrightness()
         interactive = Switch(this).apply { setText(R.string.interactive); isChecked = config.interactive }
-        root.addView(interactive)
+        section.addView(interactive)
         pixelShift = Switch(this).apply { setText(R.string.pixel_shift); isChecked = config.pixelShift }
-        root.addView(pixelShift)
+        section.addView(pixelShift)
         label(R.string.pixel_shift_info)
-        label(R.string.render_heading).textSize = 20f
+        group(R.string.render_heading)
         kiosk = Switch(this).apply { setText(R.string.kiosk_mode); isChecked = config.kiosk }
-        root.addView(kiosk)
+        section.addView(kiosk)
         rotate = Switch(this).apply { setText(R.string.rotate_mode); isChecked = config.rotate; isEnabled = kiosk.isChecked }
-        root.addView(rotate)
+        section.addView(rotate)
         desktop = Switch(this).apply { setText(R.string.desktop_mode); isChecked = config.desktop }
-        root.addView(desktop)
+        section.addView(desktop)
         kiosk.setOnCheckedChangeListener { _, checked -> rotate.isEnabled = checked }
         label(R.string.render_info)
         val zoomLabel = label(R.string.zoom_label)
         zoom = SeekBar(this).apply { max = 8; progress = (config.zoom - 80) / 5 }
-        root.addView(zoom)
+        section.addView(zoom)
         fun updateZoom() { zoomLabel.text = getString(R.string.zoom_value, 80 + zoom.progress * 5) }
         zoom.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(s: SeekBar?, p: Int, user: Boolean) = updateZoom()
@@ -79,7 +139,7 @@ class SettingsActivity : Activity() {
         })
         updateZoom()
         label(R.string.zoom_info)
-        button(R.string.save) { if (save()) Toast.makeText(this, R.string.saved, Toast.LENGTH_SHORT).show() }
+        group(R.string.section_security)
         label(R.string.cert_explanation)
         certStatus = label(R.string.cert_none)
         refreshCert()
@@ -106,6 +166,7 @@ class SettingsActivity : Activity() {
         button(R.string.connection_test) {
             if (save()) startActivity(Intent(this, ConnectionTestActivity::class.java))
         }
+        group(R.string.section_android)
         button(R.string.system_settings) {
             if (save()) {
                 try { startActivity(Intent(Settings.ACTION_DREAM_SETTINGS)) }
@@ -113,8 +174,37 @@ class SettingsActivity : Activity() {
             }
         }
         label(R.string.system_manual)
+        section = root
         label(R.string.app_version)
-        setContentView(ScrollView(this).apply { addView(root) })
+        val footer = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(Color.rgb(238,247,252))
+            setPadding(dp(18),dp(6),dp(18),dp(8))
+            elevation = dp(4).toFloat()
+        }
+        footer.addView(Button(this).apply {
+            setText(R.string.save); isAllCaps = false; setTextColor(Color.WHITE)
+            textSize = 16f; minHeight = dp(48)
+            background = rounded(accent,12)
+            setOnClickListener { saveAndDismissKeyboard() }
+        },LinearLayout.LayoutParams(-1,-2))
+        shell.addView(footer,LinearLayout.LayoutParams(-1,-2))
+        setContentView(shell)
+        shell.requestFocus()
+        shell.requestApplyInsets()
+    }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density + 0.5f).toInt()
+
+    private fun saveAndDismissKeyboard() {
+        if (save()) {
+            (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager)
+                .hideSoftInputFromWindow(url.windowToken,0)
+            url.clearFocus()
+            Toast.makeText(this,R.string.saved,Toast.LENGTH_SHORT).show()
+        } else {
+            url.requestFocus()
+        }
     }
 
     override fun onResume() {
