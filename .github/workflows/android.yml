@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: android-debug-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,11 +18,27 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
       - uses: android-actions/setup-android@v3
         with:
           packages: "platform-tools platforms;android-36 build-tools;36.0.0"
           log-accepted-android-sdk-licenses: false
-      - run: ./gradlew --no-daemon :app:assembleDebug :app:lintDebug
+      - name: Build and lint (retry Maven rate limits)
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            log="$RUNNER_TEMP/gradle-build-$attempt.log"
+            if ./gradlew --no-daemon :app:assembleDebug :app:lintDebug 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            if ! grep -Eq 'Received status code 429|Too Many Requests' "$log" || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "::warning::Maven rate limit; retrying after backoff (attempt $attempt/3)"
+            sleep "$((attempt * 45))"
+          done
       - name: Print full lint report on failure
         if: failure()
         run: |
