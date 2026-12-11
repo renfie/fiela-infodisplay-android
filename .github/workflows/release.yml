@@ -5,8 +5,12 @@ on:
     branches: [main]
     paths:
       - app/build.gradle.kts
+      - .github/workflows/release.yml
 permissions:
   contents: read
+concurrency:
+  group: infodisplay-signed-release
+  cancel-in-progress: false
 jobs:
   release:
     if: github.ref == 'refs/heads/main'
@@ -26,7 +30,8 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Release signing is not configured. No release will be published."
+            echo "::error::Release signing is not configured. No release will be published."
+            exit 1
           fi
       - uses: actions/checkout@v5
         if: steps.signing.outputs.ready == 'true'
@@ -37,6 +42,8 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
         if: steps.signing.outputs.ready == 'true'
+        with:
+          cache-read-only: false
       - uses: android-actions/setup-android@v3
         if: steps.signing.outputs.ready == 'true'
         with:
@@ -44,7 +51,19 @@ jobs:
           log-accepted-android-sdk-licenses: false
       - name: Build and lint
         if: steps.signing.outputs.ready == 'true'
-        run: ./gradlew --no-daemon :app:assembleRelease :app:lintRelease
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            log="$RUNNER_TEMP/gradle-release-$attempt.log"
+            if ./gradlew --no-daemon :app:assembleRelease :app:lintRelease 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            if ! grep -Eq 'Received status code 429|Too Many Requests' "$log" || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep "$((attempt * 45))"
+          done
       - name: Sign and verify APK
         if: steps.signing.outputs.ready == 'true'
         env:
@@ -65,7 +84,7 @@ jobs:
           "$tools/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
           "$tools/apksigner" sign --ks "$key" --ks-pass env:STORE_PASSWORD --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASSWORD --out "dist/fiela-infodisplay-$version.apk" "$RUNNER_TEMP/aligned.apk"
           "$tools/apksigner" verify --verbose "dist/fiela-infodisplay-$version.apk"
-          sha256sum "dist/fiela-infodisplay-$version.apk" > "dist/fiela-infodisplay-$version.apk.sha256"
+          (cd dist && sha256sum "fiela-infodisplay-$version.apk" > "fiela-infodisplay-$version.apk.sha256")
           echo "VERSION=$version" >> "$GITHUB_ENV"
       - name: Publish release
         if: steps.signing.outputs.ready == 'true'
