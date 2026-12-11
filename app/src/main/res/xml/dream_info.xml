@@ -1,0 +1,1 @@
+<dream xmlns:android="http://schemas.android.com/apk/res/android" android:previewImage="@drawable/display_icon" android:settingsActivity="de.fieler.infodisplay.SettingsActivity"/>

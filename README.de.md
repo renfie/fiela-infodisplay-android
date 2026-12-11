@@ -1,0 +1,27 @@
+# Fiela InfoDisplay Android
+
+[English](README.md) | [Änderungen](CHANGELOG.de.md) | [Changelog](CHANGELOG.md)
+
+Nativer Android-Bildschirmschoner (DreamService) für den vorhandenen Fiela-InfoDisplay-Server. Version 0.1.0-alpha.1 ist eine experimentelle Entwicklerversion.
+
+## Einrichtung
+1. Debug-APK aus einem erfolgreichen [GitHub-Actions-Lauf](https://github.com/renfie/fiela-infodisplay-android/actions) des developer-Zweigs herunterladen, ZIP entpacken und APK installieren. Alternativ mit JDK 17 und Android SDK 36: `./gradlew :app:assembleDebug`.
+2. Die tatsächliche Anzeige-URL eintragen, nicht die API- oder Admin-Adresse. HTTP im vertrauenswürdigen Heimnetz und HTTPS werden unterstützt. Keine fest hinterlegte Serveradresse oder Zugangsdaten.
+3. Speichern und Android-Bildschirmschoner öffnen, Fiela InfoDisplay auswählen. Falls vorhanden, Start beim Laden einstellen.
+4. Strom anschließen und automatischen Bildschirm-Timeout abwarten. Bei deaktivierter Touch-Bedienung beendet Berührung die Anzeige; ansonsten Zurück oder Ein/Aus verwenden.
+
+Mindestanforderung laut Projektkonfiguration Android 5. Die Funktion auf echten Geräten, insbesondere Samsung One UI und Android 12, ist noch zu testen. Manuelles Ausschalten startet den Bildschirmschoner gegebenenfalls nicht.
+
+## Externer Zugriff mit Client-Zertifikat (mTLS)
+Persönliches PKCS#12-Zertifikat (.p12/.pfx) mit privatem Schlüssel über Androids Systemeinstellungen im Benutzer-Zertifikatsspeicher installieren. HTTPS-Anzeigeadresse in der App speichern, Client-Zertifikat auswählen und den Android-KeyChain-Dialog bestätigen. Die Auswahl ist an HTTPS-Host und Port gebunden und wird bei Adresswechsel auf eine andere Herkunft gelöscht. Die App speichert weder privaten Schlüssel noch Zertifikatsdatei. Bei fehlendem Zertifikat die Anzeige verlassen und die Auswahl in der App nachholen. Nach Erneuerung des Zertifikats Auswahl löschen und neu auswählen.
+
+Die TLS-Serverprüfung bleibt aktiv. Hostname und Vertrauenskette müssen stimmen; eine private CA kann zusätzliche Vertrauenskonfiguration erfordern, die diese Alpha noch nicht bietet. Weiterleitungen auf andere Herkünfte werden blockiert. HTTP nur in vertrauenswürdigen Netzen verwenden.
+
+## Entwicklung
+- developer: Debug-APK über GitHub Actions
+- main: für geprüfte Releases
+- Noch kein produktiver Signaturschlüssel und keine veröffentlichte Release-APK.
+- Szenen und Inhalte verbleiben auf dem Server. Wiederverbindung nach Netzwerkfehlern beim Laden der Hauptseite und HTTP 5xx; Live-Verbindungen einer bereits geladenen Seite verwaltet die Webseite. Zentrale Geräteverwaltung folgt separat.
+
+## Lizenz
+MIT. Technische Grundlage: [ExtTrace/web-screensaver-android](https://github.com/ExtTrace/web-screensaver-android). Siehe LICENSE und THIRD_PARTY_NOTICES.md.

@@ -1,2 +1,27 @@
-# fiela-infodisplay-android
-Native Android screensaver and display client for Fiela InfoDisplay.
+# Fiela InfoDisplay Android
+
+[Deutsch](README.de.md) | [Changelog](CHANGELOG.md) | [Änderungen](CHANGELOG.de.md)
+
+Native Android DreamService client for the existing Fiela InfoDisplay web server. Version 0.1.0-alpha.1 is an experimental developer build, not a production release.
+
+## Setup
+1. Download the debug APK artifact from a successful developer [Actions run](https://github.com/renfie/fiela-infodisplay-android/actions), unzip and install the APK. Alternatively run `./gradlew :app:assembleDebug` (JDK 17, Android SDK 36).
+2. Enter the actual display page URL, not the API or admin URL. HTTP for trusted local networks and HTTPS are supported. No server URL or credentials are bundled.
+3. Save settings, open Android screensaver settings, select Fiela InfoDisplay, and select charging if offered by the device.
+4. Connect power and let the normal display timeout occur. Press Power or tap to exit in non-interactive mode; use Back or Power in interactive mode.
+
+Android 5+ is the declared minimum; real device compatibility, especially Samsung One UI / Android 12, has not yet been verified. A manually switched-off screen may not start the screensaver.
+
+## External HTTPS with mutual TLS
+Install a personal PKCS#12 (.p12/.pfx) client certificate including the private key in Android's user credential store using system settings. In the app save the HTTPS display URL, choose the client certificate, and approve Android's KeyChain chooser. Selection is scoped to the exact HTTPS host and port, reset when the origin changes; no private key or certificate file is stored by the app. If a certificate is needed but missing, exit and select it in settings. After replacing a certificate, clear the selection and choose again.
+
+Server certificate validation is never bypassed. Use a valid hostname and a trusted server certificate; a private CA may require a separate trust configuration (not included in this alpha). Redirects to different origins are intentionally blocked. Do not use HTTP over untrusted networks.
+
+## Development
+- developer: debug APK builds with GitHub Actions
+- main: reserved for validated releases
+- No production signing key or released APK yet.
+- Server scene configuration remains unchanged. Reconnect retries cover main-page network failures and HTTP 5xx; an already loaded page's live connection is managed by the web app. Separate device management is not included yet.
+
+## License
+MIT. Based on [ExtTrace/web-screensaver-android](https://github.com/ExtTrace/web-screensaver-android). See LICENSE and THIRD_PARTY_NOTICES.md.

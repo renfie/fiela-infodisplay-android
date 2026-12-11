@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Fiela InfoDisplay</string>
+    <string name="intro">Configure the existing InfoDisplay web page as your Android screensaver.</string>
+    <string name="url_label">Display URL (not the API)</string>
+    <string name="brightness">Brightness</string>
+    <string name="brightness_value">Brightness: %1$d%%</string>
+    <string name="interactive">Allow touch interaction (use Back or Power to exit)</string>
+    <string name="save">Save settings</string>
+    <string name="saved">Settings saved</string>
+    <string name="cert_explanation">For external HTTPS access with mutual TLS, install your personal PKCS#12 certificate in Android first, then select it here. Private keys remain in Android KeyChain.</string>
+    <string name="cert_none">No client certificate selected</string>
+    <string name="cert_selected">Client certificate: %1$s</string>
+    <string name="cert_choose">Choose client certificate</string>
+    <string name="cert_clear">Forget certificate selection</string>
+    <string name="cert_https">Save an HTTPS URL before selecting a certificate.</string>
+    <string name="system_settings">Open Android screensaver settings</string>
+    <string name="system_manual">Select Fiela InfoDisplay under Settings &gt; Display &gt; Screensaver. Connect power and wait for the screen timeout.</string>
+    <string name="invalid_url">Enter a valid HTTP or HTTPS display URL.</string>
+    <string name="connection_error">Display unavailable. Reconnecting in 15 seconds…</string>
+    <string name="access_error">Server denied access. Check the URL, login and client certificate.</string>
+    <string name="tls_error">Server TLS validation failed. Check the hostname, certificate and trust chain.</string>
+    <string name="cert_required">Client certificate required or unavailable. Exit and select a certificate in Fiela InfoDisplay settings.</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Fiela InfoDisplay</string>
+    <string name="intro">Die vorhandene InfoDisplay-Webseite als Android-Bildschirmschoner einrichten.</string>
+    <string name="url_label">Anzeige-URL (nicht die API)</string>
+    <string name="brightness">Helligkeit</string>
+    <string name="brightness_value">Helligkeit: %1$d%%</string>
+    <string name="interactive">Touch-Bedienung erlauben (Zurück oder Ein/Aus zum Beenden)</string>
+    <string name="save">Einstellungen speichern</string>
+    <string name="saved">Einstellungen gespeichert</string>
+    <string name="cert_explanation">Für externen HTTPS-Zugriff mit mTLS zuerst das persönliche PKCS#12-Zertifikat in Android installieren und anschließend hier auswählen. Private Schlüssel bleiben im Android-Zertifikatsspeicher.</string>
+    <string name="cert_none">Kein Client-Zertifikat ausgewählt</string>
+    <string name="cert_selected">Client-Zertifikat: %1$s</string>
+    <string name="cert_choose">Client-Zertifikat auswählen</string>
+    <string name="cert_clear">Zertifikatsauswahl vergessen</string>
+    <string name="cert_https">Vor der Zertifikatsauswahl eine HTTPS-Adresse speichern.</string>
+    <string name="system_settings">Android-Bildschirmschoner öffnen</string>
+    <string name="system_manual">Unter Einstellungen &gt; Anzeige &gt; Bildschirmschoner Fiela InfoDisplay auswählen. Strom anschließen und den Bildschirm-Timeout abwarten.</string>
+    <string name="invalid_url">Eine gültige HTTP- oder HTTPS-Anzeige-URL eingeben.</string>
+    <string name="connection_error">Anzeige nicht erreichbar. Neuer Versuch in 15 Sekunden…</string>
+    <string name="access_error">Server verweigert den Zugriff. URL, Anmeldung und Client-Zertifikat prüfen.</string>
+    <string name="tls_error">TLS-Prüfung des Servers fehlgeschlagen. Hostname, Zertifikat und Vertrauenskette prüfen.</string>
+    <string name="cert_required">Client-Zertifikat erforderlich oder nicht verfügbar. Beenden und in Fiela InfoDisplay ein Zertifikat auswählen.</string>
+</resources>
