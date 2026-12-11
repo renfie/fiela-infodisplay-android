@@ -30,8 +30,11 @@ Server certificate validation is never bypassed. Use a valid hostname and a trus
 ## Development
 - developer: debug APK builds with GitHub Actions
 - main: numbered release source and debug test builds
-- Production signing requires a dedicated signing key; Actions debug APKs are not production-signed.
+- The Signed Android release workflow on main publishes an APK and SHA-256 checksum only when a dedicated signing key is configured; Actions debug APKs are not production-signed.
 - Server scene configuration remains unchanged. Reconnect retries cover main-page network failures and HTTP 5xx; an already loaded page's live connection is managed by the web app. Separate device management is not included yet.
+
+## Release signing
+Configure repository Actions secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Use a dedicated backed-up signing key, never commit it. The main release workflow runs on a version change or manually; without secrets it skips publishing. The first production-signed install may require uninstalling the debug app; record settings first.
 
 ## License
 MIT. Based on [ExtTrace/web-screensaver-android](https://github.com/ExtTrace/web-screensaver-android). See LICENSE and THIRD_PARTY_NOTICES.md.

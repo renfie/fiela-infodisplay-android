@@ -30,8 +30,11 @@ Die TLS-Serverprüfung bleibt aktiv. Hostname und Vertrauenskette müssen stimme
 ## Entwicklung
 - developer: Debug-APK über GitHub Actions
 - main: nummerierte Release-Quellstände und Debug-Testbuilds
-- Eine Produktionssignatur benötigt einen eigenen Signaturschlüssel; Actions-Debug-APKs sind nicht produktiv signiert.
+- Der Workflow Signed Android release auf main veröffentlicht eine APK und SHA-256-Prüfsumme nur mit konfiguriertem eigenem Signaturschlüssel; Actions-Debug-APKs sind nicht produktiv signiert.
 - Szenen und Inhalte verbleiben auf dem Server. Wiederverbindung nach Netzwerkfehlern beim Laden der Hauptseite und HTTP 5xx; Live-Verbindungen einer bereits geladenen Seite verwaltet die Webseite. Zentrale Geräteverwaltung folgt separat.
+
+## Release-Signatur
+Unter den Actions-Secrets des Repositorys `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` und `ANDROID_KEY_PASSWORD` hinterlegen. Einen eigenen gesicherten Signaturschlüssel verwenden und nie einchecken. Der Release-Workflow auf main startet bei Versionsänderungen oder manuell; ohne Secrets wird nichts veröffentlicht. Bei der ersten produktiv signierten Installation muss gegebenenfalls die Debug-App deinstalliert werden. Einstellungen vorher notieren.
 
 ## Lizenz
 MIT. Technische Grundlage: [ExtTrace/web-screensaver-android](https://github.com/ExtTrace/web-screensaver-android). Siehe LICENSE und THIRD_PARTY_NOTICES.md.

@@ -1,0 +1,90 @@
+name: Signed Android release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - app/build.gradle.kts
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check signing configuration
+        id: signing
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Release signing is not configured. No release will be published."
+          fi
+      - uses: actions/checkout@v5
+        if: steps.signing.outputs.ready == 'true'
+      - uses: actions/setup-java@v5
+        if: steps.signing.outputs.ready == 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.signing.outputs.ready == 'true'
+      - uses: android-actions/setup-android@v3
+        if: steps.signing.outputs.ready == 'true'
+        with:
+          packages: "platform-tools platforms;android-36 build-tools;36.0.0"
+          log-accepted-android-sdk-licenses: false
+      - name: Build and lint
+        if: steps.signing.outputs.ready == 'true'
+        run: ./gradlew --no-daemon :app:assembleRelease :app:lintRelease
+      - name: Sign and verify APK
+        if: steps.signing.outputs.ready == 'true'
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/infodisplay-release.jks"
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$KEYSTORE" | base64 --decode > "$key"
+          version="$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          mkdir -p dist
+          "$tools/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+          "$tools/apksigner" sign --ks "$key" --ks-pass env:STORE_PASSWORD --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASSWORD --out "dist/fiela-infodisplay-$version.apk" "$RUNNER_TEMP/aligned.apk"
+          "$tools/apksigner" verify --verbose "dist/fiela-infodisplay-$version.apk"
+          sha256sum "dist/fiela-infodisplay-$version.apk" > "dist/fiela-infodisplay-$version.apk.sha256"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Publish release
+        if: steps.signing.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "::error::Release v$VERSION already exists. Increment the version instead of replacing its APK."
+            exit 1
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          chunks=[]
+          for title,filename in [('Deutsch','CHANGELOG.de.md'),('English','CHANGELOG.md')]:
+              lines=Path(filename).read_text().splitlines()
+              start=next(i for i,s in enumerate(lines) if s.startswith('## '))
+              end=next((i for i in range(start+1,len(lines)) if lines[i].startswith('## ')),len(lines))
+              chunks.append('## '+title+'\n'+'\n'.join(lines[start+1:end]).strip())
+          Path('release-notes.md').write_text('\n\n'.join(chunks)+'\n')
+          PY
+          gh release create "v$VERSION" "dist/fiela-infodisplay-$VERSION.apk" "dist/fiela-infodisplay-$VERSION.apk.sha256" --target "$GITHUB_SHA" --title "Fiela InfoDisplay $VERSION" --notes-file release-notes.md
