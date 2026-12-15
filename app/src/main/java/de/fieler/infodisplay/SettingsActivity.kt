@@ -31,6 +31,11 @@ class SettingsActivity : Activity() {
     private lateinit var rotate: Switch
     private lateinit var desktop: Switch
     private lateinit var zoom: SeekBar
+    private lateinit var autoplay: Switch
+    private lateinit var manageVolume: Switch
+    private lateinit var mediaVolume: SeekBar
+    private lateinit var restoreVolume: Switch
+    private lateinit var volumeKeys: Switch
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -139,6 +144,31 @@ class SettingsActivity : Activity() {
         })
         updateZoom()
         label(R.string.zoom_info)
+        group(R.string.section_media)
+        autoplay = Switch(this).apply { setText(R.string.media_autoplay); isChecked = config.autoplay }
+        section.addView(autoplay)
+        manageVolume = Switch(this).apply { setText(R.string.manage_volume); isChecked = config.manageVolume }
+        section.addView(manageVolume)
+        val mediaLabel = label(R.string.media_volume)
+        mediaVolume = SeekBar(this).apply { max = 100; progress = config.mediaVolume; isEnabled = manageVolume.isChecked }
+        section.addView(mediaVolume)
+        fun updateMedia() { mediaLabel.text = getString(R.string.media_volume_value,mediaVolume.progress) }
+        mediaVolume.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(s: SeekBar?, p: Int, user: Boolean) = updateMedia()
+            override fun onStartTrackingTouch(s: SeekBar?) {}
+            override fun onStopTrackingTouch(s: SeekBar?) {}
+        })
+        updateMedia()
+        restoreVolume = Switch(this).apply { setText(R.string.restore_volume); isChecked = config.restoreVolume; isEnabled = manageVolume.isChecked }
+        section.addView(restoreVolume)
+        manageVolume.setOnCheckedChangeListener { _, checked -> mediaVolume.isEnabled = checked; restoreVolume.isEnabled = checked }
+        volumeKeys = Switch(this).apply { setText(R.string.volume_keys); isChecked = config.volumeKeys }
+        section.addView(volumeKeys)
+        label(R.string.media_info)
+        if (Build.VERSION.SDK_INT >= 26) {
+            val pkg = WebView.getCurrentWebViewPackage()
+            label(R.string.webview_version).text = getString(R.string.webview_version, pkg?.versionName ?: "—")
+        }
         group(R.string.section_security)
         label(R.string.cert_explanation)
         certStatus = label(R.string.cert_none)
@@ -219,6 +249,7 @@ class SettingsActivity : Activity() {
         val changed = config.origin != origin
         config.save(value, brightness.progress + 1, interactive.isChecked, pixelShift.isChecked,
             kiosk.isChecked, rotate.isChecked, desktop.isChecked, 80 + zoom.progress * 5)
+        config.saveMedia(autoplay.isChecked,manageVolume.isChecked,mediaVolume.progress,restoreVolume.isChecked,volumeKeys.isChecked)
         if (changed) WebView.clearClientCertPreferences { refreshCert() }
         refreshCert()
         return true

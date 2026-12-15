@@ -22,7 +22,7 @@
     <string name="cert_required">Client certificate required or unavailable. Exit and select a certificate in Fiela InfoDisplay settings.</string>
     <string name="pixel_shift">OLED burn-in protection (pixel shift)</string>
     <string name="pixel_shift_info">Moves the entire display by up to 6 dp every minute without reloading. A small black margin prevents clipping. This reduces but cannot eliminate burn-in; use low brightness and screen-off periods.</string>
-    <string name="app_version">Version 0.1.2</string>
+    <string name="app_version">Version 0.1.3</string>
     <string name="render_heading">Display layout</string>
     <string name="kiosk_mode">16:9 kiosk canvas (1920 × 1080)</string>
     <string name="rotate_mode">Rotate kiosk canvas to landscape in portrait</string>
@@ -52,4 +52,13 @@
     <string name="section_screen">Screen</string>
     <string name="section_security">Client certificate</string>
     <string name="section_android">Android screensaver</string>
+    <string name="section_media">Media and sound</string>
+    <string name="media_autoplay">Allow automatic media playback</string>
+    <string name="manage_volume">Set media volume on start</string>
+    <string name="media_volume">Media volume</string>
+    <string name="media_volume_value">Media volume: %1$d%%</string>
+    <string name="restore_volume">Restore previous media volume</string>
+    <string name="volume_keys">Handle volume keys in screensaver</string>
+    <string name="media_info">Twitch may still require interaction. Android may intercept volume keys before the app. Volume changes apply to local media output.</string>
+    <string name="webview_version">WebView version: %1$s</string>
 </resources>

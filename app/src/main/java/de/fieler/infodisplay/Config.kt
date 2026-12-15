@@ -37,5 +37,15 @@ internal class Config(context: Context) {
         if (Origin.parse(url) != origin) edit.remove("alias")
         edit.apply()
     }
+    val autoplay get() = prefs.getBoolean("media_autoplay", true)
+    val manageVolume get() = prefs.getBoolean("manage_volume", false)
+    val mediaVolume get() = prefs.getInt("media_volume", 30).coerceIn(0,100)
+    val restoreVolume get() = prefs.getBoolean("restore_volume", true)
+    val volumeKeys get() = prefs.getBoolean("volume_keys", true)
+    fun saveMedia(autoplay: Boolean, manage: Boolean, volume: Int, restore: Boolean, keys: Boolean) {
+        prefs.edit().putBoolean("media_autoplay",autoplay).putBoolean("manage_volume",manage)
+            .putInt("media_volume",volume.coerceIn(0,100)).putBoolean("restore_volume",restore)
+            .putBoolean("volume_keys",keys).apply()
+    }
     fun setAlias(alias: String?) { prefs.edit().putString("alias", alias).apply() }
 }

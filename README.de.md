@@ -2,7 +2,10 @@
 
 [English](README.md) | [Änderungen](CHANGELOG.de.md) | [Changelog](CHANGELOG.md)
 
-Nativer Android-Bildschirmschoner (DreamService) für den vorhandenen Fiela-InfoDisplay-Server. Version 0.1.2. Geräteprüfung von Touch-Bedienung und mTLS steht noch aus.
+Nativer Android-Bildschirmschoner (DreamService) für den vorhandenen Fiela-InfoDisplay-Server. Version 0.1.3. Geräteprüfung von Touch-Bedienung und mTLS steht noch aus.
+
+## Twitch und Medien
+Die App meldet sich auch im Desktop-Modus als FielaInfoDisplay. Eingebettete HTTPS-Frames sind möglich; Navigation der Hauptseite und Clientzertifikat bleiben auf die konfigurierte Herkunft beschränkt. Für InfoDisplay PHP 1.8.3 empfohlen. Medien-Autoplay ist standardmäßig erlaubt, Lautstärke beim Start optional (Standard aus). Die vorherige Lautstärke wird auf Wunsch wiederhergestellt, sofern sie nicht extern geändert wurde. Android kann Lautstärketasten vor der App abfangen; Twitch kann weiterhin eine Benutzeraktion verlangen. WebView-Version in Einstellungen ab Android 8. Gerätetest ausstehend.
 
 ## Einrichtung
 1. Die signierte APK unter [Releases](https://github.com/renfie/fiela-infodisplay-android/releases) herunterladen und installieren. Testbuilds bleiben im Entwicklerzweig über Actions verfügbar.

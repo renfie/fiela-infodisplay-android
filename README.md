@@ -2,7 +2,10 @@
 
 [Deutsch](README.de.md) | [Changelog](CHANGELOG.md) | [Änderungen](CHANGELOG.de.md)
 
-Native Android DreamService client for the existing Fiela InfoDisplay web server. Version 0.1.2. Device validation of touch and mutual TLS is still pending.
+Native Android DreamService client for the existing Fiela InfoDisplay web server. Version 0.1.3. Device validation of touch and mutual TLS is still pending.
+
+## Twitch and media
+The app identifies itself even in desktop mode. Embedded HTTPS frames are allowed; top-level navigation and client certificates remain scoped to the configured origin. Recommended with InfoDisplay PHP 1.8.3. Media autoplay is allowed by default; setting the volume on start is opt-in. Previous volume may be restored unless changed externally. Android may intercept volume keys before the app; Twitch may still require interaction. WebView version shown on Android 8+. Device testing pending.
 
 ## Setup
 1. Download the signed APK from [Releases](https://github.com/renfie/fiela-infodisplay-android/releases) and install it. Developer test builds remain available through Actions.

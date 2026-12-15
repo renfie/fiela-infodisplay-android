@@ -3,6 +3,7 @@ package de.fieler.infodisplay
 import android.content.Context
 import android.graphics.Color
 import android.net.ConnectivityManager
+import android.media.AudioManager
 import android.net.http.SslError
 import android.os.Handler
 import android.os.Looper
@@ -39,6 +40,9 @@ class InfoDreamService : DreamService() {
     private var lastNetwork = true
     private lateinit var config: Config
     private var gestures: GestureDetector? = null
+    private var previousVolume: Int? = null
+    private var appliedVolume: Int? = null
+    private val audioManager get() = getSystemService(Context.AUDIO_SERVICE) as AudioManager
 
     private val shift = object : Runnable {
         override fun run() {
@@ -107,6 +111,7 @@ class InfoDreamService : DreamService() {
             settings.apply {
                 javaScriptEnabled = true
                 domStorageEnabled = true
+                mediaPlaybackRequiresUserGesture = !config.autoplay
                 mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                 allowFileAccess = false
                 allowContentAccess = false
@@ -119,12 +124,14 @@ class InfoDreamService : DreamService() {
                         .replace(Regex("\\(Linux; Android[^)]*\\)"),"(X11; Linux x86_64)")
                         .replace(" Mobile","")
                 }
+                userAgentString = userAgentString + " FielaInfoDisplay/0.1.3"
             }
             webViewClient = object : WebViewClient() {
                 override fun shouldOverrideUrlLoading(v: WebView, url: String): Boolean =
                     Origin.parse(url) != config.origin
                 override fun shouldOverrideUrlLoading(v: WebView, request: WebResourceRequest): Boolean =
-                    Origin.parse(request.url.toString()) != config.origin
+                    if (request.isForMainFrame) Origin.parse(request.url.toString()) != config.origin
+                    else request.url.scheme !in listOf("https", "http", "about", "blob", "data")
 
                 override fun onPageFinished(v: WebView, url: String) {
                     if (!active || !loading || Origin.parse(url) != config.origin) return
@@ -192,6 +199,20 @@ class InfoDreamService : DreamService() {
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (config.volumeKeys && event.keyCode in listOf(KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN, KeyEvent.KEYCODE_VOLUME_MUTE)) {
+            if (event.action == KeyEvent.ACTION_DOWN) {
+                try {
+                    val direction = when(event.keyCode) {
+                        KeyEvent.KEYCODE_VOLUME_UP -> AudioManager.ADJUST_RAISE
+                        KeyEvent.KEYCODE_VOLUME_DOWN -> AudioManager.ADJUST_LOWER
+                        else -> if (android.os.Build.VERSION.SDK_INT >= 23) AudioManager.ADJUST_TOGGLE_MUTE else AudioManager.ADJUST_SAME
+                    }
+                    audioManager.adjustStreamVolume(AudioManager.STREAM_MUSIC,direction,0)
+                    if (previousVolume != null) appliedVolume = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
+                } catch (_: Exception) {}
+            }
+            return true
+        }
         if (event.keyCode == KeyEvent.KEYCODE_BACK && event.action == KeyEvent.ACTION_UP) {
             finish(); return true
         }
@@ -269,6 +290,15 @@ class InfoDreamService : DreamService() {
     override fun onDreamingStarted() {
         super.onDreamingStarted()
         active = true
+        if (config.manageVolume && previousVolume == null) {
+            try {
+                previousVolume = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
+                val max = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+                val target = (max * config.mediaVolume / 100f + 0.5f).toInt().coerceIn(0,max)
+                audioManager.setStreamVolume(AudioManager.STREAM_MUSIC,target,0)
+                appliedVolume = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
+            } catch (_: Exception) { previousVolume = null; appliedVolume = null }
+        }
         lastNetwork = networkConnected()
         web?.onResume()
         shiftIndex = 0
@@ -279,7 +309,21 @@ class InfoDreamService : DreamService() {
         loadDisplay()
         handler.post(tick)
     }
+    private fun restoreVolume() {
+        val old = previousVolume
+        val applied = appliedVolume
+        previousVolume = null
+        appliedVolume = null
+        if (old != null && applied != null && config.restoreVolume) {
+            try {
+                if (audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) == applied)
+                    audioManager.setStreamVolume(AudioManager.STREAM_MUSIC,old,0)
+            } catch (_: Exception) {}
+        }
+    }
+
     override fun onDreamingStopped() {
+        restoreVolume()
         active = false
         epoch++
         handler.removeCallbacksAndMessages(null)
@@ -288,6 +332,7 @@ class InfoDreamService : DreamService() {
         super.onDreamingStopped()
     }
     override fun onDetachedFromWindow() {
+        restoreVolume()
         active = false
         epoch++
         handler.removeCallbacksAndMessages(null)

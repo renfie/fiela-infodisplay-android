@@ -22,7 +22,7 @@
     <string name="cert_required">Client-Zertifikat erforderlich oder nicht verfügbar. Beenden und in Fiela InfoDisplay ein Zertifikat auswählen.</string>
     <string name="pixel_shift">OLED-Einbrennschutz (Pixelverschiebung)</string>
     <string name="pixel_shift_info">Verschiebt die gesamte Anzeige jede Minute um bis zu 6 dp, ohne neu zu laden. Ein kleiner schwarzer Rand verhindert das Abschneiden. Das reduziert das Einbrennrisiko, verhindert es aber nicht vollständig. Geringe Helligkeit und Display-Pausen nutzen.</string>
-    <string name="app_version">Version 0.1.2</string>
+    <string name="app_version">Version 0.1.3</string>
     <string name="render_heading">Darstellung</string>
     <string name="kiosk_mode">16:9-Kioskfläche (1920 × 1080)</string>
     <string name="rotate_mode">Kioskfläche im Hochformat ins Querformat drehen</string>
@@ -52,4 +52,13 @@
     <string name="section_screen">Bildschirm</string>
     <string name="section_security">Client-Zertifikat</string>
     <string name="section_android">Android-Bildschirmschoner</string>
+    <string name="section_media">Medien und Ton</string>
+    <string name="media_autoplay">Automatische Medienwiedergabe erlauben</string>
+    <string name="manage_volume">Medienlautstärke beim Start einstellen</string>
+    <string name="media_volume">Medienlautstärke</string>
+    <string name="media_volume_value">Medienlautstärke: %1$d%%</string>
+    <string name="restore_volume">Vorherige Medienlautstärke wiederherstellen</string>
+    <string name="volume_keys">Lautstärketasten im Bildschirmschoner abfangen</string>
+    <string name="media_info">Twitch kann weiterhin eine Benutzerinteraktion verlangen. Android kann Lautstärketasten bereits vor der App abfangen. Lautstärkeänderung betrifft die lokale Medienausgabe.</string>
+    <string name="webview_version">WebView-Version: %1$s</string>
 </resources>

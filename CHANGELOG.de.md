@@ -2,6 +2,11 @@
 
 [English](CHANGELOG.md)
 
+## 0.1.3 — 2026-12-15
+- Eindeutige App-Kennung, eingebettete Frames bei weiterhin gesperrter Fremd-Hauptnavigation, Medien-Autoplay konfigurierbar.
+- Optionale lokale Medienlautstärke und Wiederherstellung; Lautstärketasten soweit vom System zugestellt; WebView-Version in Einstellungen.
+- Clientzertifikat und TLS-Schutz unverändert. Android-/Twitch-Praxistest ausstehend.
+
 ## 0.1.2 — 2026-12-11
 - Freundlicher hellblauer Einstellungshintergrund, weiße gruppierte Karten und bessere Kontraste.
 - Feste Speichern-Schaltfläche oberhalb der Tastatur; Fertig-Taste speichert und schließt die Tastatur.

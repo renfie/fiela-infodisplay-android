@@ -32,6 +32,8 @@ class ConnectionTestActivity : Activity() {
         browser = WebView(this).apply {
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
+            settings.mediaPlaybackRequiresUserGesture = !config.autoplay
+            settings.userAgentString += " FielaInfoDisplay/0.1.3"
             settings.allowFileAccess = false
             settings.allowContentAccess = false
             settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
@@ -41,7 +43,8 @@ class ConnectionTestActivity : Activity() {
                     showError(getString(R.string.redirect_blocked)); return true
                 }
                 override fun shouldOverrideUrlLoading(v: WebView,r: WebResourceRequest): Boolean =
-                    shouldOverrideUrlLoading(v,r.url.toString())
+                    if (r.isForMainFrame) shouldOverrideUrlLoading(v,r.url.toString())
+                    else r.url.scheme !in listOf("https", "http", "about", "blob", "data")
                 override fun onReceivedClientCertRequest(v: WebView,r: ClientCertRequest) {
                     val origin = config.origin
                     if (origin == null || origin.scheme != "https" ||

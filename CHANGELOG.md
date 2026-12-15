@@ -2,6 +2,11 @@
 
 [Deutsch](CHANGELOG.de.md)
 
+## 0.1.3 — 2026-12-15
+- Explicit app marker, embedded frames with external top-level navigation still blocked, configurable media autoplay.
+- Optional local media volume and restoration; volume keys when delivered by Android; WebView version in settings.
+- Client certificate and TLS protections unchanged. Android/Twitch device tests pending.
+
 ## 0.1.2 — 2026-12-11
 - Friendlier light blue settings background, grouped white cards and improved contrast.
 - Fixed Save button above the keyboard; Done also saves and dismisses the keyboard.
